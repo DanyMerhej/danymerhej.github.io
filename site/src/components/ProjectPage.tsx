@@ -25,6 +25,9 @@ function chunk<T>(list: T[], size: number): T[][] {
   return out;
 }
 
+/** The tab's title on the home page, as in index.html: a shared project link never had it. */
+const HOME_TITLE = 'Danny Merhej | Product Owner & Development Team Lead';
+
 /**
  * A project's own page, in its own colours from top to bottom: what it is, the
  * real thing on a phone and a screen, what it does, how it was engineered,
@@ -54,10 +57,9 @@ export function ProjectPage({
     // The home page has just been hidden; drop its sections' claims now
     // rather than when their observers next report.
     settleWorlds();
-    const before = document.title;
     document.title = `${project.name} | Danny Merhej`;
     return () => {
-      document.title = before;
+      document.title = HOME_TITLE;
     };
   }, [project]);
 
