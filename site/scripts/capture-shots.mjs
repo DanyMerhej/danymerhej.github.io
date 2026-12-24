@@ -22,7 +22,8 @@ import sharp from 'sharp';
 const here = dirname(fileURLToPath(import.meta.url));
 const out = resolve(here, '..', 'public', 'shots');
 
-// The page each shot is taken of, not always the home page.
+// The page each shot is taken of, not always the home page. Alpha Supplements and
+// E-Lastick are delivered work with no page to visit: their shots stay as they are.
 const SITES = {
   splittyy: 'https://splittyy.com',
   eventyy: 'https://eventyy.com',
@@ -31,9 +32,7 @@ const SITES = {
   rentyy: 'https://rentyy.net',
   // The demo house, which opens by itself; the front page is the marketing site.
   beityy: 'https://beityy.com/?demo',
-  alpha: 'https://alphasupplementstore.com',
   hotw: 'https://homeofthewatches.com',
-  elastick: 'https://elastickstore.myshopify.com',
   flow: 'https://zqbmay-5c.myshopify.com',
   bits: 'https://bitsevents.net',
 };

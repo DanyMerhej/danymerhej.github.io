@@ -526,8 +526,8 @@ export const projects: Project[] = [
     name: 'Alpha Supplements',
     tagline: 'Custom Shopify storefront',
     blurb:
-      'A bespoke dark, high-contrast commerce theme built for a gym and supplements audience, trading today.',
-    status: 'live',
+      'A bespoke dark, high-contrast commerce theme built for a gym and supplements audience.',
+    status: 'delivered',
     year: '2025',
     role: 'Design & build',
     logo: '/brand/alpha.webp',
@@ -547,7 +547,8 @@ export const projects: Project[] = [
     engineering:
       "The constraint here is maintenance, not looks. Forking a Shopify theme and editing it freely is how stores end up permanently stranded on an old version, so the bespoke layer sits deliberately apart from Dawn's internals and Dawn can be upgraded without unpicking the design. Deployment has no CI and no secrets: Shopify pulls from the repository directly, and the fact that theme-editor changes commit back to main is treated as expected behaviour rather than a conflict to fight.",
     stack: ['Shopify', 'Liquid', 'Dawn 15.5', 'CSS', 'JavaScript', 'Shopify CLI'],
-    links: [{ label: 'alphasupplementstore.com', href: 'https://alphasupplementstore.com', kind: 'site' }],
+    // Delivered work: shown with its pictures, without a link.
+    links: [],
   },
   {
     id: 'hotw',
@@ -591,7 +592,7 @@ export const projects: Project[] = [
     blurb:
       'A storefront for a gadget retailer in Lebanon: tech for the phone, the car and the home, tested before it is listed and delivered anywhere in the country.',
     status: 'delivered',
-    year: '2026 to now',
+    year: '2026',
     role: 'Design & build, client project',
     logo: '/brand/elastick.webp',
     cap: { face: '#1F4687', side: '#102A56' },
@@ -612,7 +613,7 @@ export const projects: Project[] = [
     engineering:
       "Shopify's Horizon theme does not sit still. It swaps section markup on filtering, on pagination and live in the theme editor, and on a desktop the page scrolls inside a wrapper rather than the window, so a motion layer written the obvious way breaks in every one of those places. This one is written defensively instead. Nothing starts hidden: the statement's words are fully readable in the markup and only dim once an observer exists that is guaranteed to light them again, anything on screen at first paint appears at once with no fade, and a failsafe shows whatever is still hidden while it sits in view. A single frame-throttled handler drives the header state, the progress hairline and the hero parallax through two custom properties and one attribute, and it listens in the capture phase but only to the page's own scroller, so a product carousel can never move the progress bar. A tone pass reads the background colour Horizon actually computed for each section and textures only the dark ones, then runs again whenever the merchant recolours a section in the editor, so the design survives a client changing their mind.",
     stack: ['Shopify', 'Liquid', 'Horizon 4.1', 'CSS', 'JavaScript'],
-    // The shop's address answers "store unavailable" (Dec 24, 2026): no link until there is a working one.
+    // Delivered work: shown with its pictures, without a link.
     links: [],
   },
   {
