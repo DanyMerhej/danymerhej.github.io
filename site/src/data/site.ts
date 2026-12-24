@@ -279,14 +279,15 @@ export const projects: Project[] = [
     status: 'live',
     year: '2024 to now',
     role: 'Sole architect & engineer',
-    logo: '/brand/splittyy.webp',
+    // ?v=2: same names, new pictures, so no one is shown a saved copy of the old look.
+    logo: '/brand/splittyy.webp?v=2',
     cap: { face: '#0A5163', side: '#05303C' },
     kind: 'product',
     category: 'AI · iOS · Android · Web',
     world: { bg: '#37D1E6', fg: '#06262F', accent: '#0A4F61' },
     shots: {
-      mobile: '/shots/splittyy-mobile.webp',
-      desktop: '/shots/splittyy-desktop.webp',
+      mobile: '/shots/splittyy-mobile.webp?v=2',
+      desktop: '/shots/splittyy-desktop.webp?v=2',
       more: [
         { src: '/shots/splittyy-items.webp', alt: 'A scanned bill in Splittyy, in dark: every item next to the person who had it' },
         { src: '/shots/splittyy-friends.webp', alt: 'Friends in Splittyy, with one balance for each person' },
