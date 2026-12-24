@@ -164,7 +164,7 @@ export function ProjectPage({
               className="enter-rise card bg-fg/[0.08] p-4 max-sm:odd:last:col-span-2"
               style={{ '--d': `${0.65 + n * 0.06}s` } as CSSProperties}
             >
-              <dt className="text-[12.5px] font-semibold opacity-60">{k}</dt>
+              <dt className="text-[12.5px] font-semibold opacity-85">{k}</dt>
               <dd className="mt-1 text-[15.5px] font-semibold leading-snug">{v}</dd>
             </div>
           ))}
@@ -235,7 +235,7 @@ export function ProjectPage({
               </Rise>
             ))}
           </div>
-          {project.shots.note && <p className="gutter relative -mt-24 text-center text-[14px] opacity-70">{project.shots.note}</p>}
+          {project.shots.note && <p className="gutter relative -mt-24 text-center text-[14px] opacity-85">{project.shots.note}</p>}
         </div>
       )}
 
@@ -245,7 +245,7 @@ export function ProjectPage({
           <h2 className="display text-[clamp(2.4rem,9vw,4.8rem)]">What it does</h2>
           <ol className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {project.highlights.map((h, n) => (
-              <Rise key={h} delay={Math.min(n, 4) * 0.05} className="card flex gap-4 bg-fg/[0.08] p-5 sm:p-6">
+              <Rise as="li" key={h} delay={Math.min(n, 4) * 0.05} className="card flex gap-4 bg-fg/[0.08] p-5 sm:p-6">
                 <span className="font-display text-[2.2rem] font-extrabold leading-none text-fg/35">
                   {String(n + 1).padStart(2, '0')}
                 </span>
@@ -319,7 +319,7 @@ function NextBand({ next, onOpen }: { next: Project; onOpen: (p: Project, x: num
         {/* On a phone the arrow sits beside "Next up", so a long name (Alpha
             Supplements) has the full width and never pushes it off screen. */}
         <div className="flex items-center justify-between gap-4">
-          <p className="text-[15px] font-semibold opacity-70">Next up</p>
+          <p className="text-[15px] font-semibold opacity-85">Next up</p>
           <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-fg text-bg transition-transform duration-500 group-hover:translate-x-2 md:hidden">
             <ArrowRight className="h-6 w-6" />
           </span>
