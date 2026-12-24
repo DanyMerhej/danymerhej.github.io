@@ -5,7 +5,7 @@ import { registerTransition } from '../lib/router';
 import { finishWorldFade } from '../lib/world';
 
 type ViewTransitionDoc = Document & {
-  startViewTransition?: (update: () => void) => { finished: Promise<void> };
+  startViewTransition?: (update: () => void) => { finished: Promise<void>; ready: Promise<void> };
 };
 
 const FADE_IN_MS = 280;
@@ -147,6 +147,8 @@ function morph(doc: ViewTransitionDoc, swap: () => void, opts: NavOpts): Promise
     });
   });
 
+  // A skipped morph still swaps the page; it is not an error worth logging.
+  transition.ready.catch(() => {});
   return transition.finished
     .catch(() => {})
     .finally(() => {

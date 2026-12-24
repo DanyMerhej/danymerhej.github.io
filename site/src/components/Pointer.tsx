@@ -1,6 +1,7 @@
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { useFinePointer } from '../lib/hooks';
+import { useRoute } from '../lib/router';
 
 /**
  * A cursor for mouse and trackpad: a dot that follows exactly and a ring that
@@ -18,6 +19,10 @@ export function Cursor() {
   const [hover, setHover] = useState<'none' | 'link' | 'label'>('none');
   const [label, setLabel] = useState('');
   const [down, setDown] = useState(false);
+  const route = useRoute();
+
+  // The thing it named has gone with the page; it finds the next on the next move.
+  useEffect(() => setHover('none'), [route]);
 
   useEffect(() => {
     if (!fine || reduced) return;

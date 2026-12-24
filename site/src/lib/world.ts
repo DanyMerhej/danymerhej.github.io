@@ -23,7 +23,7 @@ import { worlds } from '../data/site';
  * wins, and when it leaves the other is still there underneath.
  */
 const stack: { id: string; world: World }[] = [];
-let base: World = worlds.night;
+let base: World = worlds.studio;
 let current: World | null = null;
 const listeners = new Set<() => void>();
 

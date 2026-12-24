@@ -1,6 +1,9 @@
 import { defineConfig } from 'vite';
 import type { Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { HeroView } from './src/components/HeroView';
 import { projects } from './src/data/site';
 
 const ORIGIN = 'https://dannymerhej.com';
@@ -26,6 +29,18 @@ function projectPages(): Plugin {
       if (!index || index.type !== 'asset') return;
       const html = String(index.source);
 
+      // The home page arrives with its opening screen already in it, so the name
+      // and the keypad paint with the stylesheet instead of waiting for the app
+      // to download, start and render. React replaces it with the live one; the
+      // script notes when it was shown, so its entrance carries on (Hero.tsx).
+      const root = '<div id="root"></div>';
+      if (!html.includes(root)) this.error('project-pages: index.html has no empty #root to fill.');
+      index.source = html.replace(
+        root,
+        () =>
+          `<div id="root">${renderToStaticMarkup(createElement(HeroView))}</div>\n    <script>window.__shown = performance.now()</script>`,
+      );
+
       for (const p of projects) {
         const url = `${ORIGIN}/work/${p.id}/`;
         const title = escape(`${p.name} | Danny Merhej`);
@@ -38,7 +53,11 @@ function projectPages(): Plugin {
           .replace(/(<meta\s+name="twitter:title"\s+content=")[^"]*(")/, `$1${title}$2`)
           .replace(/(<meta\s+name="twitter:description"\s+content=")[^"]*(")/, `$1${desc}$2`)
           .replace(/(<meta\s+property="og:url"\s+content=")[^"]*(")/, `$1${url}$2`)
-          .replace(/(<link\s+rel="canonical"\s+href=")[^"]*(")/, `$1${url}$2`);
+          .replace(/(<link\s+rel="canonical"\s+href=")[^"]*(")/, `$1${url}$2`)
+          // In the project's own colours from the first paint.
+          .replace('<html lang="en">', `<html lang="en" style="--bg:${p.world.bg};--fg:${p.world.fg};--accent:${p.world.accent}">`)
+          .replace(/(html \{\s+background: )[^;]*(;)/, `$1${p.world.bg}$2`)
+          .replace(/(<meta\s+name="theme-color"\s+content=")[^"]*(")/, `$1${p.world.bg}$2`);
         this.emitFile({ type: 'asset', fileName: `work/${p.id}/index.html`, source: page });
       }
 

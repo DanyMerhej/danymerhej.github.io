@@ -6,3 +6,21 @@ export function WhatsAppIcon({ className }: { className?: string }) {
     </svg>
   );
 }
+
+/** TikTok's note, drawn as a line to sit beside Lucide's own social icons. */
+export function TikTokIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M10 11.2a5 5 0 1 0 4 4.9V3c.4 2.9 2.4 4.9 5.5 5.2" />
+    </svg>
+  );
+}

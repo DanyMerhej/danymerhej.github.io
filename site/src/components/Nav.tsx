@@ -153,13 +153,16 @@ export function Dock({ onOpenMenu }: { onOpenMenu: () => void }) {
       className="enter-rise pointer-events-none fixed inset-x-0 bottom-[max(14px,env(safe-area-inset-bottom))] z-[120] flex flex-col items-center px-3"
       style={{ '--d': '0.6s' } as CSSProperties}
     >
-      <p
-        key={caption}
-        aria-hidden="true"
-        className="dock-caption glass mb-2 rounded-full px-3 py-1 text-[12px] font-semibold"
-      >
-        {caption}
-      </p>
+      {/* Not on the opening screen: on a phone it would land on the two buttons there. */}
+      {caption && shown !== 'top' && (
+        <p
+          key={caption}
+          aria-hidden="true"
+          className="dock-caption glass mb-2 rounded-full px-3 py-1 text-[12px] font-semibold"
+        >
+          {caption}
+        </p>
+      )}
       <ul className="glass pointer-events-auto relative flex items-center rounded-full border border-fg/10 p-1.5 shadow-[0_18px_50px_-18px_rgba(0,0,0,0.55)]">
         {/* The highlight: one element, moved, never re-laid out. */}
         <span

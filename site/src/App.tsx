@@ -1,4 +1,3 @@
-import { AnimatePresence } from 'framer-motion';
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { About } from './components/About';
 import { Beyond } from './components/Beyond';
@@ -7,7 +6,6 @@ import { Career } from './components/Career';
 import { Contact } from './components/Contact';
 import { Curtain } from './components/Curtain';
 import { Hero } from './components/Hero';
-import { Intro } from './components/Intro';
 import { Menu } from './components/Menu';
 import { Dock, Header } from './components/Nav';
 import { Cursor, TapRipples } from './components/Pointer';
@@ -16,7 +14,6 @@ import { ProjectPage } from './components/ProjectPage';
 import { Skills } from './components/Skills';
 import type { Project } from './data/site';
 import { projects, worlds } from './data/site';
-import { useIntro } from './lib/hooks';
 import { goBackTo, navigate, savedHomeScroll, takePendingHash, useRoute, workPath } from './lib/router';
 import { scrollToId, scrollToY, startSmoothScroll } from './lib/smooth';
 import { setBaseWorld, settleWorlds } from './lib/world';
@@ -24,7 +21,6 @@ import { setBaseWorld, settleWorlds } from './lib/world';
 export default function App() {
   const route = useRoute();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [intro, endIntro] = useIntro();
 
   useEffect(() => startSmoothScroll(), []);
 
@@ -80,8 +76,6 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip">
-      <AnimatePresence>{intro && <Intro key="intro" onDone={endIntro} />}</AnimatePresence>
-
       {homeBuilt && (
         <div hidden={Boolean(project)} data-settled={homeSettled ? '' : undefined}>
           <Home active={!project} onOpen={openProject} onOpenMenu={openMenu} />
@@ -109,8 +103,7 @@ let homeVisited = false;
 
 /**
  * Memoised: opening the index must not re-render a page of this size. Its
- * callbacks are stable, so it renders only when it is shown or hidden; the
- * intro's state reaches the hero through its own small store instead.
+ * callbacks are stable, so it renders only when it is shown or hidden.
  */
 const Home = memo(function Home({
   active,
@@ -126,7 +119,7 @@ const Home = memo(function Home({
   // Every time the page is shown: its own colours, and the right place on it.
   useLayoutEffect(() => {
     if (!active) return;
-    setBaseWorld(worlds.night);
+    setBaseWorld(worlds.studio);
 
     const initial = first.current;
     first.current = false;

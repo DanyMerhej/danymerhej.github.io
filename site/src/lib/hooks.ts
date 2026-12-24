@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { World } from '../data/site';
 import { pauseScroll } from './smooth';
 import { observeWorld } from './world';
@@ -128,64 +128,6 @@ export function useActiveSection(ids: string[]): string {
   }, [ids]);
 
   return active;
-}
-
-/* ------------------------------------------------------------------ */
-/* Intro                                                               */
-/* ------------------------------------------------------------------ */
-
-const INTRO_KEY = 'dm-intro-seen';
-
-/**
- * The opening loader plays once per browser session. Coming back from a
- * project link should not replay it.
- */
-const intro = {
-  playing: (() => {
-    try {
-      return sessionStorage.getItem(INTRO_KEY) !== '1';
-    } catch {
-      return true;
-    }
-  })(),
-  listeners: new Set<() => void>(),
-};
-
-function finishIntro() {
-  if (!intro.playing) return;
-  intro.playing = false;
-  try {
-    sessionStorage.setItem(INTRO_KEY, '1');
-  } catch {
-    /* nothing to remember, it simply replays next time */
-  }
-  intro.listeners.forEach((l) => l());
-}
-
-/**
- * Whether the opening is on screen. A tiny shared store rather than a prop,
- * so its ending re-renders only what asks about it, not the whole page.
- */
-export function useIntroPlaying(): boolean {
-  return useSyncExternalStore(
-    (l) => {
-      intro.listeners.add(l);
-      return () => intro.listeners.delete(l);
-    },
-    () => intro.playing,
-    () => intro.playing,
-  );
-}
-
-/** Read once, at mount: was the intro still running when this appeared? */
-export function introIsPlaying(): boolean {
-  return intro.playing;
-}
-
-export function useIntro(): [boolean, () => void] {
-  const playing = useIntroPlaying();
-  useScrollLock(playing);
-  return [playing, finishIntro];
 }
 
 /**

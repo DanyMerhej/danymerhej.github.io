@@ -411,6 +411,8 @@ export function ToyBox({ onOpen }: { onOpen: (p: Project, x: number, y: number) 
                 alt=""
                 width={160}
                 height={160}
+                loading="lazy"
+                decoding="async"
                 draggable={false}
                 className="pointer-events-none h-full w-full object-contain p-2.5 sm:p-3.5"
               />

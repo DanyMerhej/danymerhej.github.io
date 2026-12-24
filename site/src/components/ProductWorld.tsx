@@ -6,6 +6,7 @@ import { useWorld } from '../lib/hooks';
 import { FlipPhone } from './FlipPhone';
 import { LinkIcon } from './LinkIcon';
 import { Letters, Rise, Words } from './Motion';
+import { SocialRow } from './SocialRow';
 
 /**
  * One of my own products, given the whole screen and its own colour. The page
@@ -27,7 +28,9 @@ export function ProductWorld({
   useWorld(ref, project.id, project.world);
 
   const live = project.status === 'live';
-  const site = project.links.find((l) => l.kind === 'site');
+  const buttons = project.links.filter(
+    (l) => l.kind === 'site' || (project.featured && (l.kind === 'store' || l.kind === 'demo')),
+  );
 
   return (
     <article
@@ -104,14 +107,16 @@ export function ProductWorld({
               The full story
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </button>
-            {site && (
-              <a href={site.href} target="_blank" rel="noreferrer noopener" className="btn-ghost group">
-                <LinkIcon kind={site.kind} className="h-4 w-4" />
-                {site.label}
+            {buttons.map((l) => (
+              <a key={l.href} href={l.href} target="_blank" rel="noreferrer noopener" className="btn-ghost group">
+                <LinkIcon link={l} className="h-4 w-4" />
+                {l.label}
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
-            )}
+            ))}
           </div>
+
+          {project.featured && <SocialRow project={project} className="mt-8" />}
         </div>
 
         {/* Tilts up out of the page as it arrives (index.css, .sd-phone). */}

@@ -4,7 +4,7 @@ Personal portfolio: experience, projects and capabilities in one place.
 Live at **https://dannymerhej.com**.
 
 Built from scratch: React 18 + TypeScript (strict) + Vite + Tailwind + Framer Motion, with
-Matter.js for the toy box, Lenis for smooth wheel scrolling and a hand-written WebGL shader.
+Matter.js for the toy box and Lenis for smooth wheel scrolling.
 No template, no UI kit, no third-party requests at runtime. Fonts are self-hosted.
 
 ## The idea
@@ -17,9 +17,12 @@ along. `src/lib/world.ts` holds the mechanism, `worlds` in `site.ts` the palette
 
 The products I own come first and get the most room:
 
-- **Hero**: a domain-warped WebGL gradient in the products' colours, seen at full strength
-  only through the letters of the name (a multiply knockout). The letters breathe through the
-  typeface's weight and width axes, swell toward a finger or cursor, and scatter on scroll.
+- **Hero**: the name, "I build ...", and a keypad with one key per product. Pressing a key
+  finishes the sentence in that product's colour and links to it. The keypad is plain CSS
+  (`.pad` in `index.css`): one matrix lays it down, stacked shadows give it depth, and one
+  number per key is its height. The build renders the whole screen into `index.html`
+  (`HeroView.tsx`, `vite.config.ts`), so it is there before any script. `heroKeys` in
+  `site.ts` holds the keys.
 - **Toy box**: every project's mark as a physics object. Grab, throw, shake, or tilt the
   phone. A tap opens the project.
 - **Product worlds**: one full-colour screen per product, with the real app on a phone
@@ -38,7 +41,7 @@ that grows from where you tapped. The build writes a real HTML file for each, wi
 project's own title and preview card, so a shared link previews properly.
 
 Type: Bricolage Grotesque (display, variable), DM Sans (text), Instrument Serif (italic
-accents). Everything respects `prefers-reduced-motion`: the shader stands still, the toy box
+accents). Everything respects `prefers-reduced-motion`: the keypad holds still, the toy box
 becomes a grid and the sideways section becomes a list.
 
 ## How the repository is laid out
@@ -47,9 +50,9 @@ becomes a grid and the sideways section becomes a list.
 /                 <- the published site (index.html, assets/, work/, ...), generated, do not edit
 /site             ← the source project
   /src
-    /components   Hero, Products (ToyBox, ProductWorld, FlipPhone), Builds, Career, Skills,
-                  Beyond, About, Contact, ProjectPage, plus Nav, Menu, Intro, Curtain,
-                  Pointer, Liquid (the shader), Kinetic, Marquee, Motion, Frames
+    /components   Hero, HeroView, Products (ToyBox, ProductWorld, FlipPhone), Builds, Career, Skills,
+                  Beyond, About, Contact, ProjectPage, plus Nav, Menu, Curtain,
+                  Pointer, SocialRow, Marquee, Motion, Frames
       /demos      the six playable product toys
     /data/site.ts ALL the content: copy, projects, experience, links, colour worlds
     /lib          world.ts (colour worlds), router.ts (/work/<id>), smooth.ts, hooks.ts
@@ -71,6 +74,8 @@ site/src/data/site.ts
 Add a project, change a job description, update a link. It is all there, typed.
 A project's `kind` decides whether it is one of my products (a full-colour world, first) or
 a client build (the sideways row), `world` sets its colours, and `demo` picks its toy.
+The order of the list is the order on the page. `featured` gives a product every link it has
+(site, stores, live demo, social pages) right on its screen.
 
 ## Local development
 

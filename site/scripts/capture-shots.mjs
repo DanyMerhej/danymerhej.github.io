@@ -29,7 +29,8 @@ const SITES = {
   // The home page is the client booking app; the product is what a salon owner signs up for.
   salonyy: 'https://salonyy.site/business',
   rentyy: 'https://rentyy.net',
-  beityy: 'https://beityy.com',
+  // The demo house, which opens by itself; the front page is the marketing site.
+  beityy: 'https://beityy.com/?demo',
   alpha: 'https://alphasupplementstore.com',
   hotw: 'https://homeofthewatches.com',
   elastick: 'https://elastickstore.myshopify.com',
@@ -37,17 +38,15 @@ const SITES = {
   bits: 'https://bitsevents.net',
 };
 
-// Sites whose page needs a step before the shot. Beityy opens on its sign-in
-// screen, so the shot is of the demo house behind it, in the app's own night,
-// with the install card it shows a phone already put away. An app has a dock
-// pinned to the bottom, so its phone shot is exactly the height the frame shows
-// under its status bar (Frames.tsx), rather than a page that runs on.
+// Sites whose page needs something special for the shot. Beityy is an app with a
+// dock pinned to the bottom, so its phone shot is exactly the height the frame
+// shows under its status bar (Frames.tsx), rather than a page that runs on. It is
+// taken in the app's own night, with the install card it shows a phone put away.
 const SETUP = {
   beityy: {
     colorScheme: 'dark',
     mobileHeight: 801,
     storage: { 'beityy:install-dismissed': '1' },
-    click: 'Explore the demo house',
   },
 };
 

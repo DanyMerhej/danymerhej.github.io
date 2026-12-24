@@ -6,6 +6,11 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://dannymerhej.com/work/beityy/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://dannymerhej.com/work/splittyy/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -22,11 +27,6 @@
   </url>
   <url>
     <loc>https://dannymerhej.com/work/rentyy/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://dannymerhej.com/work/beityy/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

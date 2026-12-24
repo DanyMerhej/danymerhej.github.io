@@ -9,6 +9,7 @@ import { FlipPhone } from './FlipPhone';
 import { Browser, Phone, Shot } from './Frames';
 import { LinkIcon } from './LinkIcon';
 import { Letters, Rise } from './Motion';
+import { SocialRow } from './SocialRow';
 
 /** Splits a paragraph at sentence ends, so the long write-ups can be set in shorter pieces. */
 function sentences(text: string): string[] {
@@ -61,6 +62,8 @@ export function ProjectPage({
   const paragraphs = chunk(rest, 3).map((s) => s.join(' '));
   const desktop = project.shots?.desktop;
   const site = project.links.find((l) => l.kind === 'site');
+  // Several social pages get a row of their own; one sits with the other links.
+  const buttons = project.links.filter((l) => !(project.featured && l.kind === 'social'));
 
   return (
     <main className="relative">
@@ -165,9 +168,9 @@ export function ProjectPage({
           ))}
         </dl>
 
-        {project.links.length > 0 && (
+        {buttons.length > 0 && (
           <div className="mt-8 flex flex-wrap gap-2">
-            {project.links.map((l, n) => (
+            {buttons.map((l, n) => (
               <a
                 key={l.href}
                 href={l.href}
@@ -175,13 +178,14 @@ export function ProjectPage({
                 rel="noreferrer noopener"
                 className={n === 0 ? 'btn-solid' : 'btn-ghost'}
               >
-                <LinkIcon kind={l.kind} className="h-4 w-4" />
+                <LinkIcon link={l} className="h-4 w-4" />
                 {l.label}
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             ))}
           </div>
         )}
+        {project.featured && <SocialRow project={project} className="mt-8" />}
       </div>
 
       {/* Screens */}

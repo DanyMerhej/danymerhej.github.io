@@ -16,7 +16,9 @@ export type DemoId = 'split' | 'event' | 'salon' | 'rent' | 'home' | 'stack';
 export interface ProjectLink {
   label: string;
   href: string;
-  kind: 'site' | 'store' | 'code' | 'social';
+  kind: 'site' | 'demo' | 'store' | 'code' | 'social';
+  /** Which social network, for its icon. Instagram when left out. */
+  network?: 'instagram' | 'tiktok' | 'youtube' | 'facebook';
 }
 
 export interface Project {
@@ -47,6 +49,8 @@ export interface Project {
   /** Real screenshots in public/shots, captured by scripts/capture-shots.mjs. */
   shots?: { mobile?: string; desktop?: string };
   demo?: DemoId;
+  /** The one that leads: its app store, live demo and social pages show on the home page too. */
+  featured?: boolean;
 }
 
 export const profile = {
@@ -73,10 +77,7 @@ export const profile = {
   portrait: '/brand/portrait.webp',
   /** The opening line. Products first: they are the work with my name on it. */
   hero: 'I design, build and ship my own products, end to end.',
-  heroSub:
-    'Architecture, AI, backend, interface, app stores. By day I lead the team behind IRIS, an insurance ERP that 30+ insurers run on.',
-  /** The word that keeps changing in the hero's "I build ..." line. */
-  builds: ['AI apps', 'SaaS platforms', 'idle games', 'Shopify stores', 'smart homes', 'insurance ERPs'],
+  heroSub: 'By day I lead the team behind IRIS, an insurance ERP that 30+ insurers run on.',
   intro:
     'I lead the team behind IRIS, an enterprise insurance ERP running at 30+ insurance companies across the Middle East, Africa and Europe. Outside of that, I design and ship my own products end to end: architecture, AI, backend, UI, app stores.',
   /** A short handle for each summary paragraph, so the long copy can be scanned. */
@@ -84,7 +85,7 @@ export const profile = {
   summary: [
     'Seven years ago I walked into Pixel Software Solutions as an intern. Today I lead the team that builds IRIS, an insurance ERP that more than 30 companies across three continents run their business on: policy administration, underwriting, claims, accounting, collections, reinsurance, reporting, broker portals and the integrations that tie them to the outside world.',
     'That work taught me the unglamorous half of engineering. Regulated domains, million-row tables, migrations that cannot fail, and clients who need a straight answer today. I own the technical conversation with them from the first requirement to the release note.',
-    'The other half is mine. Nights and weekends I build complete products alone: architecture, database, security model, AI pipeline, interface, CI/CD, app store listing. Splittyy, Eventyy, Salonyy and Rentyy are live, and Splittyy is on Google Play too. StackUp and Beityy, a smart home platform that already runs my own house, are in active development, and two commercial storefronts are trading. I build them because shipping something with your own name on it is the fastest way to stay sharp.',
+    'The other half is mine. Nights and weekends I build complete products alone: architecture, database, security model, AI pipeline, interface, CI/CD, app store listing. Beityy, a smart home platform that runs my own house, is live and on the App Store. Splittyy, Eventyy, Salonyy and Rentyy are live as well, and Splittyy is on Google Play too. StackUp is in active development, and two commercial storefronts are trading. I build them because shipping something with your own name on it is the fastest way to stay sharp.',
     'Not all of it is software. I also do home automation: Sonoff and Zigbee mesh networks, a hub that runs locally, and lighting, climate, access and sensors that keep working when the internet does not. It is the same job as the rest of it. Decide what the system should do when nobody is watching, then make it do that every time.',
   ],
   languages: [
@@ -190,6 +191,70 @@ export const experience: Role[] = [
 ];
 
 export const projects: Project[] = [
+  {
+    id: 'beityy',
+    name: 'Beityy',
+    tagline: 'The whole house in one calm app',
+    blurb:
+      'A smart home that speaks Lebanese and is ready for power cuts. The lights, the ACs, the alarm, the cameras and the music in one app, run by a hub at home that keeps working with the internet down.',
+    status: 'live',
+    featured: true,
+    year: '2026 to now',
+    role: 'Architect & engineer',
+    logo: '/brand/beityy.webp',
+    kind: 'product',
+    category: 'Smart home · iOS · Web',
+    world: { bg: '#0B1324', fg: '#EEF4FF', accent: '#72E4F7' },
+    shots: { mobile: '/shots/beityy-mobile.webp', desktop: '/shots/beityy-desktop.webp' },
+    demo: 'home',
+    hues: ['#72E4F7', '#A99BFF'],
+    highlights: [
+      'Ask for it the way you say it at home: in Lebanese Arabic or in English, out loud or typed, and any change can be undone in a tap',
+      'Ready for power cuts: it knows the moment the power goes, tells the whole family, and does what you asked, like the water heater off first',
+      'A hub at home runs the lights, the ACs, the alarm and the automations, so the house carries on with the internet down',
+      'One app for many brands: Zigbee, Shelly, Hue, Midea air conditioners, cameras, TVs and speakers, with no vendor apps',
+      'A live 3D model of the house, where every room glows with its real lights and people show where the sensors see them',
+      'The alarm, the doors, live cameras, water leaks and smoke in one place, with camera recordings that stay in the house',
+      'Automations written as sentences, scenes in one tap, wake-up alarms and a morning brief',
+      'Energy against the generator limit, so the breaker never comes as a surprise',
+      'Control from anywhere through a private connection that opens only after you sign in, with nothing in the house open to the internet',
+    ],
+    engineering:
+      "The rule Beityy is built around is that the cloud is optional. A hub in the house, Docker Compose on Debian, owns the truth: one adapter per brand or protocol speaks a versioned MQTT protocol to a Fastify core, which keeps the registry, the state and an activity log in SQLite and pushes every change to the app over a WebSocket. The adapters are TypeScript where the best library is, Python where it is not, and both sides check every message against one schema, Zod on one and JSON Schema generated from it on the other, so a Python adapter cannot drift from the device model. Every change carries its reason, so the log can say whether a light went off from the app, an automation, the assistant or the wall switch. Away from home the app goes through Supabase, but the hub dials out to it rather than being reached, and nothing local waits on it. The rest is unglamorous reliability for a Lebanese house: devices that drop off the Wi-Fi, a generator with a hard amp limit, an IR blaster that needs a fresh connection for every press, and a router that has to be restarted the way its own web page does it.",
+    stack: [
+      'React 19',
+      'TypeScript (strict)',
+      'Vite',
+      'Tailwind 4',
+      'Radix UI',
+      'Motion',
+      'Three.js',
+      'i18next + RTL',
+      'Zustand',
+      'Fastify',
+      'WebSocket',
+      'MQTT',
+      'SQLite',
+      'Zod',
+      'Python',
+      'Docker Compose',
+      'Supabase',
+      'Google Gemini',
+      'iOS app',
+      'PWA',
+      'Playwright',
+      'Cloudflare Pages',
+    ],
+    links: [
+      { label: 'beityy.com', href: 'https://beityy.com', kind: 'site' },
+      { label: 'App Store', href: 'https://apps.apple.com/app/id6834743474', kind: 'store' },
+      { label: 'Try the demo house', href: 'https://beityy.com/?demo', kind: 'demo' },
+      { label: 'Instagram', href: 'https://www.instagram.com/heybeityy', kind: 'social', network: 'instagram' },
+      { label: 'TikTok', href: 'https://www.tiktok.com/@heybeityy', kind: 'social', network: 'tiktok' },
+      { label: 'YouTube', href: 'https://www.youtube.com/@heybeityy', kind: 'social', network: 'youtube' },
+      { label: 'Facebook', href: 'https://www.facebook.com/heybeityy', kind: 'social', network: 'facebook' },
+    ],
+  },
   {
     id: 'splittyy',
     name: 'Splittyy',
@@ -390,58 +455,6 @@ export const projects: Project[] = [
       { label: 'rentyy.net', href: 'https://rentyy.net', kind: 'site' },
       { label: '@rentyyapp', href: 'https://instagram.com/rentyyapp', kind: 'social' },
     ],
-  },
-  {
-    id: 'beityy',
-    name: 'Beityy',
-    tagline: 'The whole house in one calm app',
-    blurb:
-      'A local-first smart home platform: every device in the house in one app, run by a hub at home that keeps working with the internet down.',
-    status: 'building',
-    year: '2026 to now',
-    role: 'Architect & engineer',
-    logo: '/brand/beityy.webp',
-    kind: 'product',
-    category: 'Smart home · PWA',
-    world: { bg: '#0B1324', fg: '#EEF4FF', accent: '#72E4F7' },
-    shots: { mobile: '/shots/beityy-mobile.webp', desktop: '/shots/beityy-desktop.webp' },
-    demo: 'home',
-    hues: ['#72E4F7', '#A99BFF'],
-    highlights: [
-      'One app for every brand in the house: Zigbee, Sonoff Wi-Fi, Tuya, Midea ACs, IR remotes, cameras, Chromecast and Nest speakers, with no vendor apps',
-      'A hub at home runs the automations, the alarm and the ACs, so the house keeps working with the internet down',
-      'A live 3D model of the house, where every room glows with its real lights and people show where the sensors see them',
-      'Hey Beityy: an assistant you talk or type to in English or Lebanese Arabic, with simple commands understood on the phone itself',
-      'Automations written as sentences, scenes, wake-up alarms and a security system with its own code pad',
-      'Energy against the generator limit, power-cut alerts, and a guard that restarts the Wi-Fi router when it stops passing traffic',
-      'Control from anywhere through Beityy Cloud, with no port forwarding and push alerts when the hub goes quiet',
-    ],
-    engineering:
-      "The rule Beityy is built around is that the cloud is optional. A hub in the house, Docker Compose on Debian, owns the truth: one adapter per brand or protocol speaks a versioned MQTT protocol to a Fastify core, which keeps the registry, the state and an activity log in SQLite and pushes every change to the app over a WebSocket. The adapters are TypeScript where the best library is, Python where it is not, and both sides check every message against one schema, Zod on one and JSON Schema generated from it on the other, so a Python adapter cannot drift from the device model. Every change carries its reason, so the log can say whether a light went off from the app, an automation, the assistant or the wall switch. Away from home the app goes through Supabase, but the hub dials out to it rather than being reached, and nothing local waits on it. The rest is unglamorous reliability for a Lebanese house: devices that drop off the Wi-Fi, a generator with a hard amp limit, an IR blaster that needs a fresh connection for every press, and a router that has to be restarted the way its own web page does it.",
-    stack: [
-      'React 19',
-      'TypeScript (strict)',
-      'Vite',
-      'Tailwind 4',
-      'Radix UI',
-      'Motion',
-      'Three.js',
-      'i18next + RTL',
-      'Zustand',
-      'Fastify',
-      'WebSocket',
-      'MQTT',
-      'SQLite',
-      'Zod',
-      'Python',
-      'Docker Compose',
-      'Supabase',
-      'Google Gemini',
-      'PWA',
-      'Playwright',
-      'Cloudflare Pages',
-    ],
-    links: [{ label: 'beityy.com', href: 'https://beityy.com', kind: 'site' }],
   },
   {
     id: 'stackup',
@@ -654,6 +667,121 @@ export const projects: Project[] = [
   },
 ];
 
+/** A key on the opening screen's keypad: what I build, and where to read about it. */
+export interface HeroKey {
+  id: string;
+  name: string;
+  /** Finishes the sentence "I build ...". */
+  what: string;
+  /** One line after the name, in the link under the sentence. */
+  line: string;
+  /** The section of the page that the link goes to. */
+  to: string;
+  /** Column and row on the keypad, and how many of each it takes. */
+  at: [number, number];
+  span?: [number, number];
+  cap: string;
+  side: string;
+  ink: string;
+  /** The light under the key when it is down; the cap's own colour unless given. */
+  glow?: string;
+}
+
+/** The first one is the big one, and the one that the keypad rests on. */
+export const heroKeys: HeroKey[] = [
+  {
+    id: 'beityy',
+    name: 'Beityy',
+    what: 'smart homes',
+    line: 'the whole house in one calm app',
+    to: 'work-beityy',
+    at: [0, 0],
+    span: [2, 2],
+    cap: '#0E1A33',
+    side: '#060C1A',
+    ink: '#EEF4FF',
+    glow: '#5FD6EE',
+  },
+  {
+    id: 'splittyy',
+    name: 'Splittyy',
+    what: 'AI apps',
+    line: 'a receipt in, a fair split out',
+    to: 'work-splittyy',
+    at: [2, 0],
+    cap: '#C6F94E',
+    side: '#7FA81F',
+    ink: '#16240A',
+  },
+  {
+    id: 'eventyy',
+    name: 'Eventyy',
+    what: 'event platforms',
+    line: 'your digital event office',
+    to: 'work-eventyy',
+    at: [3, 0],
+    cap: '#F3A9E2',
+    side: '#B4629F',
+    ink: '#3A0D36',
+  },
+  {
+    id: 'salonyy',
+    name: 'Salonyy',
+    what: 'salon software',
+    line: 'bookings, tills and real profit',
+    to: 'work-salonyy',
+    at: [2, 1],
+    cap: '#FFB45E',
+    side: '#BF7420',
+    ink: '#3A1606',
+  },
+  {
+    id: 'rentyy',
+    name: 'Rentyy',
+    what: 'rental systems',
+    line: 'the rental office in your pocket',
+    to: 'work-rentyy',
+    at: [3, 1],
+    cap: '#F0673A',
+    side: '#A83A16',
+    ink: '#2A0A02',
+  },
+  {
+    id: 'stackup',
+    name: 'StackUp',
+    what: 'idle games',
+    line: 'from a lemonade stand to a moon base',
+    to: 'work-stackup',
+    at: [0, 2],
+    cap: '#FFD35C',
+    side: '#BE901C',
+    ink: '#2A1500',
+  },
+  {
+    id: 'stores',
+    name: 'Client builds',
+    what: 'online stores',
+    line: 'storefronts for brands that sell',
+    to: 'builds',
+    at: [1, 2],
+    cap: '#4C6BFF',
+    side: '#2138A8',
+    ink: '#FFFFFF',
+  },
+  {
+    id: 'iris',
+    name: 'IRIS',
+    what: 'insurance ERPs',
+    line: 'the day job, at 30+ insurers',
+    to: 'career',
+    at: [2, 2],
+    span: [2, 1],
+    cap: '#8FE6C4',
+    side: '#4A9C7C',
+    ink: '#0B2C1F',
+  },
+];
+
 export interface Venture {
   id: string;
   name: string;
@@ -851,7 +979,7 @@ export const chapters = [
  * their own, from the project data.
  */
 export const worlds = {
-  night: { bg: '#110E1C', fg: '#FFF6EA', accent: '#C6F94E' },
+  studio: { bg: '#EFEDF5', fg: '#15121F', accent: '#5B3DF5' },
   lilac: { bg: '#E4DCFF', fg: '#1B1433', accent: '#5B3DF5' },
   ink: { bg: '#15121D', fg: '#FBF4EA', accent: '#FFB020' },
   cream: { bg: '#FFF4E4', fg: '#1E1730', accent: '#E8562A' },

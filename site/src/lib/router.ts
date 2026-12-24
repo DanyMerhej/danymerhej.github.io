@@ -89,7 +89,7 @@ if (typeof window !== 'undefined') {
   pathAt.set(index, window.location.pathname);
 }
 
-export function navigate(path: string, opts: NavOpts = { colour: '#110E1C' }): void {
+export function navigate(path: string, opts: NavOpts = { colour: '#EFEDF5' }): void {
   const next = parse(path);
   rememberHomeScroll();
 
@@ -139,7 +139,7 @@ if (typeof window !== 'undefined') {
     rememberHomeScroll();
 
     const opts: NavOpts = pendingPopOpts ?? {
-      colour: next.name === 'work' ? (projects.find((p) => p.id === next.id)?.world.bg ?? '#110E1C') : '#FFF4E4',
+      colour: next.name === 'work' ? (projects.find((p) => p.id === next.id)?.world.bg ?? '#EFEDF5') : '#FFF4E4',
       direction: next.name === 'work' ? 'forward' : 'back',
     };
     pendingPopOpts = null;
