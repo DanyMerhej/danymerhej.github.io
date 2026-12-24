@@ -23,22 +23,22 @@ export function Products({ onOpen }: { onOpen: (p: Project, x: number, y: number
 
   return (
     <section id="products" className="relative scroll-mt-0">
-      <div ref={intro} className="pb-24 pt-24 md:pb-36 md:pt-36">
+      <div ref={intro} className="pb-24 pt-24 md:pb-36 md:pt-28">
         <div className="gutter">
           <p className="eyebrow">My products</p>
           <Mask as="h2" className="display h-section mt-6 max-w-5xl">
-            <span className="block">{spell(projects.length)} things I built.</span>
+            <span className="block">{spell(projects.length)} things I&nbsp;built.</span>
           </Mask>
-          <Mask as="p" delay={0.08} className="serif-i h-section max-w-5xl text-accent">
+          <Mask as="p" delay={0.08} className="serif-i h-section max-w-5xl text-accent lg:max-w-none">
             <span className="block">Go on, throw them around.</span>
           </Mask>
-          <p className="lede pretty mt-8 max-w-2xl">
+          <p className="lede pretty mt-8 max-w-2xl lg:mt-7 lg:max-w-4xl">
             <Words
-              text={`${spell(mine.length)} of them are my own products, start to finish: schema, security model, API, interface, deployment, store listing. The rest are storefronts and sites for brands that sell.`}
+              text={`${spell(mine.length)} of them are my own products, start to finish: schema, security model, API, interface, deployment, store listing. The rest I build for clients: storefronts, sites, and a marketplace on its way.`}
             />
           </p>
 
-          <div className="mt-10 md:mt-14">
+          <div className="mt-10 md:mt-11">
             <ToyBox onOpen={onOpen} />
           </div>
         </div>

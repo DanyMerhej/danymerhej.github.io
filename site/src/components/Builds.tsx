@@ -5,8 +5,10 @@ import type { Project } from '../data/site';
 import { projects, statusLabel, worlds } from '../data/site';
 import { hexToRgb, luminance } from '../lib/world';
 import { useMediaQuery, useOnScreen, useWorld } from '../lib/hooks';
+import { Badge } from './Badge';
 import { Browser, Shot } from './Frames';
 import { Mask } from './Motion';
+import { Teaser } from './Teaser';
 
 const builds = projects.filter((p) => p.kind === 'build');
 
@@ -99,24 +101,28 @@ export function Builds({ onOpen }: { onOpen: (p: Project, x: number, y: number) 
     return () => io.disconnect();
   }, [pinned]);
 
+  const hint = (
+    <>
+      Keep scrolling, it goes sideways <ArrowRight className="h-4 w-4" />
+    </>
+  );
+  // On a wide screen the title takes one line, so the shops get the height.
+  const size = 'text-[clamp(2.2rem,9vw,5.4rem)] xl:text-[4.9rem]';
   const header = (
-    <div className="gutter shrink-0 pt-28 md:pt-40">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="eyebrow">Client builds</p>
-          <Mask as="h2" className="display mt-4 text-[clamp(2.2rem,9vw,5.4rem)]">
-            <span className="block">Storefronts &amp; sites</span>
-          </Mask>
-          <Mask as="p" delay={0.06} className="serif-i text-[clamp(2.2rem,9vw,5.4rem)] leading-[0.95] text-accent">
-            <span className="block">for brands that sell.</span>
-          </Mask>
-        </div>
-        {pinned && (
-          <p className="flex items-center gap-2 text-[14px] text-fg/70">
-            Keep scrolling, it goes sideways <ArrowRight className="h-4 w-4" />
-          </p>
-        )}
+    <div className="gutter shrink-0 pt-28 md:pt-24">
+      <div className="flex items-center justify-between gap-4">
+        <p className="eyebrow">Client builds</p>
+        {pinned && <p className="hidden items-center gap-2 text-[14px] text-fg/70 md:flex">{hint}</p>}
       </div>
+      <div className="mt-4 xl:flex xl:items-baseline xl:gap-5">
+        <Mask as="h2" className={`display ${size}`}>
+          <span className="block">Storefronts &amp; sites</span>
+        </Mask>
+        <Mask as="p" delay={0.06} className={`serif-i leading-[0.95] text-accent ${size}`}>
+          <span className="block">for brands that sell.</span>
+        </Mask>
+      </div>
+      {pinned && <p className="mt-4 flex items-center gap-2 text-[14px] text-fg/70 md:hidden">{hint}</p>}
     </div>
   );
 
@@ -147,7 +153,7 @@ export function Builds({ onOpen }: { onOpen: (p: Project, x: number, y: number) 
           />
           {header}
 
-          <div className="flex min-h-0 flex-1 items-center pb-24 pt-6 md:pb-16">
+          <div className="flex min-h-0 flex-1 items-center pb-[6.75rem] pt-5 md:pb-32 md:pt-6">
             <div
               ref={track}
               className="sd-track flex h-full max-h-[620px] gap-4 px-5 will-change-transform sm:px-8 md:gap-8 lg:px-12"
@@ -159,13 +165,13 @@ export function Builds({ onOpen }: { onOpen: (p: Project, x: number, y: number) 
                 </div>
               ))}
               <div className="flex w-[40vw] shrink-0 items-center md:w-[24vw]">
-                <p className="serif-i text-[clamp(1.6rem,5vw,2.6rem)] leading-tight text-fg/80">More on the way.</p>
+                <p className="serif-i text-[clamp(1.6rem,5vw,2.6rem)] leading-tight text-fg/80">Yours could be next.</p>
               </div>
             </div>
           </div>
 
           {/* Where you are along the row. */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-[5.5rem] flex justify-center gap-1.5 md:bottom-8">
+          <div className="pointer-events-none absolute inset-x-0 bottom-[5.5rem] flex justify-center gap-1.5 md:bottom-[6.4rem]">
             {builds.map((p, i) => (
               <span
                 key={p.id}
@@ -207,6 +213,12 @@ function BuildCard({
         aria-label={`${project.name}: the full story`}
         data-cursor="Open"
       >
+        {!project.shots && <Teaser project={project} className="h-full rounded-t-[1.25rem]" />}
+        {project.badge && project.shots && (
+          <span className="absolute bottom-3 right-6 z-10 block h-11 rotate-[-4deg]">
+            <Badge project={project} />
+          </span>
+        )}
         {project.shots?.desktop && (
           <Browser url={host} className="hidden h-full sm:block">
             <div className="aspect-[16/10]">

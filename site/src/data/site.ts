@@ -1,4 +1,4 @@
-export type Status = 'live' | 'building' | 'early';
+export type Status = 'live' | 'building' | 'delivered';
 
 /**
  * The colours a section or product paints the whole page with while it holds
@@ -19,6 +19,8 @@ export interface ProjectLink {
   kind: 'site' | 'demo' | 'store' | 'code' | 'social';
   /** Which social network, for its icon. Instagram when left out. */
   network?: 'instagram' | 'tiktok' | 'youtube' | 'facebook';
+  /** Which app store, for its icon. */
+  store?: 'apple' | 'google';
 }
 
 export interface Project {
@@ -32,14 +34,16 @@ export interface Project {
   role: string;
   /** Short, scannable feature bullets shown in the expanded view. */
   highlights: string[];
-  /** The interesting engineering problem, written for a peer to read. */
-  engineering: string;
+  /** The interesting engineering problem, written for a peer to read. Left out until it can be told. */
+  engineering?: string;
   stack: string[];
   links: ProjectLink[];
   /** Two hues used for the card's signature gradient. */
   hues: [string, string];
-  /** Brand mark in public/brand, shown on the card and in the dialog. */
+  /** Brand mark in public/brand, transparent, shown on its key (Mark.tsx). */
   logo: string;
+  /** The key the mark is printed on: the colour of its face, and of its sides. */
+  cap: { face: string; side: string };
   /** A product I own and run, or a build for a brand. Products lead the page. */
   kind: 'product' | 'build';
   /** Short category shown as a chip: SaaS, Mobile game, Shopify storefront... */
@@ -47,9 +51,18 @@ export interface Project {
   /** The colour world the page turns into for this project. */
   world: World;
   /** Real screenshots in public/shots, captured by scripts/capture-shots.mjs. */
-  shots?: { mobile?: string; desktop?: string };
+  shots?: {
+    mobile?: string;
+    desktop?: string;
+    /** Further phone screens, on the project's own page. */
+    more?: { src: string; alt: string }[];
+    /** What the pictures are of, when that needs saying. */
+    note?: string;
+  };
+  /** A key on its card, for a project that is not open yet. */
+  badge?: string;
   demo?: DemoId;
-  /** The one that leads: its app store, live demo and social pages show on the home page too. */
+  /** The one that leads: its live demo and social pages show on the home page too. */
   featured?: boolean;
 }
 
@@ -57,10 +70,10 @@ export const profile = {
   name: 'Danny Merhej',
   first: 'Danny',
   last: 'Merhej',
-  title: 'Development Team Lead & Senior Software Engineer',
+  title: 'Product Owner & Development Team Lead',
   roles: [
+    'Product Owner',
     'Development Team Lead',
-    'Senior Software Engineer',
     'Solution Architect',
     'Full-Stack Product Builder',
     'AI Integration Engineer',
@@ -77,15 +90,15 @@ export const profile = {
   portrait: '/brand/portrait.webp',
   /** The opening line. Products first: they are the work with my name on it. */
   hero: 'I design, build and ship my own products, end to end.',
-  heroSub: 'By day I lead the team behind IRIS, an insurance ERP that 30+ insurers run on.',
+  heroSub: "By day I'm a product owner, and lead the team behind IRIS, an insurance ERP that 30+ insurers run on.",
   intro:
-    'I lead the team behind IRIS, an enterprise insurance ERP running at 30+ insurance companies across the Middle East, Africa and Europe. Outside of that, I design and ship my own products end to end: architecture, AI, backend, UI, app stores.',
+    'I am a product owner and lead the team behind IRIS, an enterprise insurance ERP running at 30+ insurance companies across the Middle East, Africa and Europe. Outside of that, I design and ship my own products end to end: architecture, AI, backend, UI, app stores.',
   /** A short handle for each summary paragraph, so the long copy can be scanned. */
   summaryHeads: ['Where it started', 'What the day job taught me', 'The other half', 'Off the screen'],
   summary: [
-    'Seven years ago I walked into Pixel Software Solutions as an intern. Today I lead the team that builds IRIS, an insurance ERP that more than 30 companies across three continents run their business on: policy administration, underwriting, claims, accounting, collections, reinsurance, reporting, broker portals and the integrations that tie them to the outside world.',
+    'Seven years ago I walked into Pixel Software Solutions as an intern. Today I am a product owner there, and lead the team that builds IRIS, an insurance ERP that more than 30 companies across three continents run their business on: policy administration, underwriting, claims, accounting, collections, reinsurance, reporting, broker portals and the integrations that tie them to the outside world.',
     'That work taught me the unglamorous half of engineering. Regulated domains, million-row tables, migrations that cannot fail, and clients who need a straight answer today. I own the technical conversation with them from the first requirement to the release note.',
-    'The other half is mine. Nights and weekends I build complete products alone: architecture, database, security model, AI pipeline, interface, CI/CD, app store listing. Beityy, a smart home platform that runs my own house, is live and on the App Store. Splittyy, Eventyy, Salonyy and Rentyy are live as well, and Splittyy is on Google Play too. StackUp is in active development, and two commercial storefronts are trading. I build them because shipping something with your own name on it is the fastest way to stay sharp.',
+    'The other half is mine. Nights and weekends I build complete products alone: architecture, database, security model, AI pipeline, interface, CI/CD, app store listing. Beityy, a smart home platform that runs my own house, is live and on the App Store. Splittyy, Eventyy, Salonyy and Rentyy are live as well, with Splittyy on both the App Store and Google Play. StackUp is in active development, and next to them are the storefronts and sites I build for clients. I do it because shipping something with your own name on it is the fastest way to stay sharp.',
     'Not all of it is software. I also do home automation: Sonoff and Zigbee mesh networks, a hub that runs locally, and lighting, climate, access and sensors that keep working when the internet does not. It is the same job as the rest of it. Decide what the system should do when nobody is watching, then make it do that every time.',
   ],
   languages: [
@@ -101,7 +114,7 @@ export const profile = {
 };
 
 export const metrics = [
-  { value: 7, suffix: '+', label: 'years building software', sub: 'intern to team lead, one company' },
+  { value: 7, suffix: '+', label: 'years building software', sub: 'intern to product owner, one company' },
   { value: 30, suffix: '+', label: 'insurance companies on IRIS', sub: 'Middle East · Africa · Europe' },
   { value: 1000, suffix: '+', label: 'tickets & requests delivered', sub: '100% on-time on key milestones' },
   { value: 1, suffix: 'TB+', label: 'production data tuned', sub: 'query time down 30%' },
@@ -140,12 +153,13 @@ export interface Role {
 export const experience: Role[] = [
   {
     company: 'Pixel Software Solutions',
-    title: 'Development Team Lead',
+    title: 'Product Owner & Development Team Lead',
     period: 'May 2024 to Present',
     place: 'Lebanon',
     current: true,
-    tags: ['Leadership', 'Architecture', 'InsurTech', 'Client-facing'],
+    tags: ['Product ownership', 'Leadership', 'Architecture', 'InsurTech', 'Client-facing'],
     points: [
+      'Leading the team since May 2024, and now Product Owner as well: what gets built, and the people who build it.',
       'Lead a team of 2 to 3 developers across the architecture, development and delivery of IRIS, covering policy administration, underwriting, claims, accounting, collections, reporting, reinsurance, broker portals and third-party integrations, used by 30+ insurers across the Middle East, Africa and Europe.',
       'Primary technical point of contact for requirements gathering, solution design and client communication: 1,000+ tickets and requests handled with 100% on-time delivery of key milestones.',
       'Designed and integrated REST APIs connecting IRIS to external insurance systems and third-party services, strengthening platform interoperability.',
@@ -202,6 +216,7 @@ export const projects: Project[] = [
     year: '2026 to now',
     role: 'Architect & engineer',
     logo: '/brand/beityy.webp',
+    cap: { face: '#0E1A33', side: '#060C1A' },
     kind: 'product',
     category: 'Smart home · iOS · Web',
     world: { bg: '#0B1324', fg: '#EEF4FF', accent: '#72E4F7' },
@@ -247,7 +262,7 @@ export const projects: Project[] = [
     ],
     links: [
       { label: 'beityy.com', href: 'https://beityy.com', kind: 'site' },
-      { label: 'App Store', href: 'https://apps.apple.com/app/id6834743474', kind: 'store' },
+      { label: 'App Store', href: 'https://apps.apple.com/app/id6834743474', kind: 'store', store: 'apple' },
       { label: 'Try the demo house', href: 'https://beityy.com/?demo', kind: 'demo' },
       { label: 'Instagram', href: 'https://www.instagram.com/heybeityy', kind: 'social', network: 'instagram' },
       { label: 'TikTok', href: 'https://www.tiktok.com/@heybeityy', kind: 'social', network: 'tiktok' },
@@ -258,15 +273,16 @@ export const projects: Project[] = [
   {
     id: 'splittyy',
     name: 'Splittyy',
-    tagline: 'AI expense splitting, web + Android',
+    tagline: 'AI expense splitting on iPhone, Android and web',
     blurb:
       'Photograph a receipt, get it itemised by AI, then split it with anyone. Live, offline-capable and multi-currency.',
     status: 'live',
     year: '2024 to now',
     role: 'Sole architect & engineer',
     logo: '/brand/splittyy.webp',
+    cap: { face: '#C6F94E', side: '#7FA81F' },
     kind: 'product',
-    category: 'AI · SaaS · Android',
+    category: 'AI · iOS · Android · Web',
     world: { bg: '#C6F94E', fg: '#0E1A10', accent: '#0B7A5C' },
     shots: { mobile: '/shots/splittyy-mobile.webp', desktop: '/shots/splittyy-desktop.webp' },
     demo: 'split',
@@ -278,10 +294,10 @@ export const projects: Project[] = [
       'Offline-first through IndexedDB, so the app keeps working with no connection',
       'Friends, groups, trips, settle-up balances and a full searchable transaction history',
       'Analytics dashboard with CSV and PDF export',
-      'One codebase serving web on Cloudflare Pages and Android through Capacitor on Google Play',
+      'One codebase on the web, the App Store and Google Play, with Capacitor carrying it to the phones',
     ],
     engineering:
-      'The hard part was never the splitting maths, it was consistency. Receipts arrive as images and have to become structured data reliably enough to trust, so the Gemini pipeline runs server-side in a Deno edge function with a strict schema and fallbacks for the shapes real receipts actually take: tax printed after the subtotal, service charges, several currencies on one bill. On top of that sits an offline-first data model, an IndexedDB cache that has to reconcile with Supabase and Postgres when several devices edit the same split at once. Auth is Google OAuth, the whole backend is serverless, and the same TypeScript codebase ships to the browser and to the Play Store.',
+      'The hard part was never the splitting maths, it was consistency. Receipts arrive as images and have to become structured data reliably enough to trust, so the Gemini pipeline runs server-side in a Deno edge function with a strict schema and fallbacks for the shapes real receipts actually take: tax printed after the subtotal, service charges, several currencies on one bill. On top of that sits an offline-first data model, an IndexedDB cache that has to reconcile with Supabase and Postgres when several devices edit the same split at once. Auth is Google OAuth, the whole backend is serverless, and the same TypeScript codebase ships to the browser, the App Store and Google Play.',
     stack: [
       'React 18',
       'TypeScript',
@@ -301,9 +317,16 @@ export const projects: Project[] = [
     links: [
       { label: 'splittyy.com', href: 'https://splittyy.com', kind: 'site' },
       {
+        label: 'App Store',
+        href: 'https://apps.apple.com/us/app/splittyy-smart-bill-splitter/id6804597421',
+        kind: 'store',
+        store: 'apple',
+      },
+      {
         label: 'Google Play',
         href: 'https://play.google.com/store/apps/details?id=com.splittyy.app',
         kind: 'store',
+        store: 'google',
       },
       { label: '@splittyyapp', href: 'https://instagram.com/splittyyapp', kind: 'social' },
     ],
@@ -318,6 +341,7 @@ export const projects: Project[] = [
     year: '2025 to now',
     role: 'Architect & engineer',
     logo: '/brand/eventyy.webp',
+    cap: { face: '#2A1244', side: '#14061F' },
     kind: 'product',
     category: 'Multi-tenant SaaS',
     world: { bg: '#F0A6E0', fg: '#2A0B2A', accent: '#2A55D9' },
@@ -367,6 +391,7 @@ export const projects: Project[] = [
     year: '2025 to now',
     role: 'Architect & engineer',
     logo: '/brand/salonyy.webp',
+    cap: { face: '#FFEBD6', side: '#D9A679' },
     kind: 'product',
     category: 'SaaS · iOS · Android',
     world: { bg: '#FFB86B', fg: '#3A1606', accent: '#C2185B' },
@@ -415,6 +440,7 @@ export const projects: Project[] = [
     year: '2026 to now',
     role: 'Architect & engineer',
     logo: '/brand/rentyy.webp',
+    cap: { face: '#E8562A', side: '#A63310' },
     kind: 'product',
     category: 'Multi-tenant SaaS',
     world: { bg: '#EE6A3F', fg: '#1A0702', accent: '#FFE2C8' },
@@ -466,6 +492,7 @@ export const projects: Project[] = [
     year: '2025 to now',
     role: 'Designer & engineer',
     logo: '/brand/stackup.webp',
+    cap: { face: '#3B2C8F', side: '#1F1557' },
     kind: 'product',
     category: 'Mobile game',
     world: { bg: '#FFD166', fg: '#2A1500', accent: '#D9480F' },
@@ -504,6 +531,7 @@ export const projects: Project[] = [
     year: '2025',
     role: 'Design & build',
     logo: '/brand/alpha.webp',
+    cap: { face: '#D23B33', side: '#8A1A16' },
     kind: 'build',
     category: 'Shopify storefront',
     world: { bg: '#1A1414', fg: '#FFF1EC', accent: '#D7FF3A' },
@@ -527,10 +555,11 @@ export const projects: Project[] = [
     tagline: 'Editorial commerce for collectors',
     blurb:
       'A luxury watch storefront for a client, where every listing is a story: provenance, condition, calibre and era.',
-    status: 'building',
+    status: 'live',
     year: '2025 to now',
     role: 'Design & build, client project',
     logo: '/brand/hotw.webp',
+    cap: { face: '#F3E7C9', side: '#B99F63' },
     kind: 'build',
     category: 'Shopify storefront',
     world: { bg: '#2A2416', fg: '#F6ECD2', accent: '#C9A227' },
@@ -561,10 +590,11 @@ export const projects: Project[] = [
     tagline: 'Smart gear, tested before it ships',
     blurb:
       'A storefront for a gadget retailer in Lebanon: tech for the phone, the car and the home, tested before it is listed and delivered anywhere in the country.',
-    status: 'building',
+    status: 'delivered',
     year: '2026 to now',
     role: 'Design & build, client project',
     logo: '/brand/elastick.webp',
+    cap: { face: '#1F4687', side: '#102A56' },
     kind: 'build',
     category: 'Shopify storefront',
     world: { bg: '#193B74', fg: '#F2F6FF', accent: '#F4721D' },
@@ -582,24 +612,20 @@ export const projects: Project[] = [
     engineering:
       "Shopify's Horizon theme does not sit still. It swaps section markup on filtering, on pagination and live in the theme editor, and on a desktop the page scrolls inside a wrapper rather than the window, so a motion layer written the obvious way breaks in every one of those places. This one is written defensively instead. Nothing starts hidden: the statement's words are fully readable in the markup and only dim once an observer exists that is guaranteed to light them again, anything on screen at first paint appears at once with no fade, and a failsafe shows whatever is still hidden while it sits in view. A single frame-throttled handler drives the header state, the progress hairline and the hero parallax through two custom properties and one attribute, and it listens in the capture phase but only to the page's own scroller, so a product carousel can never move the progress bar. A tone pass reads the background colour Horizon actually computed for each section and textures only the dark ones, then runs again whenever the merchant recolours a section in the editor, so the design survives a client changing their mind.",
     stack: ['Shopify', 'Liquid', 'Horizon 4.1', 'CSS', 'JavaScript'],
-    links: [
-      {
-        label: 'elastickstore.myshopify.com',
-        href: 'https://elastickstore.myshopify.com',
-        kind: 'site',
-      },
-    ],
+    // The shop's address answers "store unavailable" (Dec 24, 2026): no link until there is a working one.
+    links: [],
   },
   {
     id: 'flow',
     name: 'Flow Clothing',
     tagline: 'Quiet fronts, statement backs',
     blurb:
-      'A storefront for an independent streetwear label: oversized graphic tees and matching sets, cut unisex, with the story printed on the back.',
-    status: 'building',
+      'A storefront for an independent streetwear label: graphic tees, hoodies, quarter zips and matching sets, cut unisex, with the story printed on the back.',
+    status: 'live',
     year: '2026 to now',
     role: 'Design & build, client project',
     logo: '/brand/flow.webp',
+    cap: { face: '#2238F0', side: '#0F1C96' },
     kind: 'build',
     category: 'Shopify storefront',
     world: { bg: '#1B2FE0', fg: '#F3F5FF', accent: '#FF5A1F' },
@@ -607,8 +633,8 @@ export const projects: Project[] = [
     hues: ['#1B2FE0', '#FF5A1F'],
     highlights: [
       "The label's electric blue carried through the colour schemes, with buttons that turn orange under the cursor",
-      'Two lines, graphic tees and matching sets of tee and shorts, with unisex sizing from XXS to 3XL',
-      'Collections that cut across both lines: T-Shirts, Matching Sets, All Black and a Summer Capsule',
+      'Tees, hoodies, quarter zips and matching sets of tee and shorts, with unisex sizing from XXS to 3XL',
+      'Collections that cut across the lines: All Black, Car Club and a Summer Capsule',
       'A hero with separate desktop and mobile crops, so the banner is composed for each screen rather than cropped by chance',
       "A ticker running the sets' mantras: No Rush, Less Noise More Life, Stay Quiet Move Sharp",
       'Product pages that describe the back as carefully as the front, since that is where the print lives',
@@ -618,7 +644,7 @@ export const projects: Project[] = [
     stack: ['Shopify', 'Horizon 3.5', 'Theme editor', 'Colour schemes', 'Collections', 'Product tags'],
     links: [
       {
-        label: 'zqbmay-5c.myshopify.com',
+        label: 'Flow Clothing store',
         href: 'https://zqbmay-5c.myshopify.com',
         kind: 'site',
       },
@@ -634,6 +660,7 @@ export const projects: Project[] = [
     year: '2026',
     role: 'Design & build, client project',
     logo: '/brand/bits.webp',
+    cap: { face: '#3A2E1D', side: '#1D150A' },
     kind: 'build',
     category: 'Website',
     world: { bg: '#EBDCC0', fg: '#2A2012', accent: '#8A6424' },
@@ -664,6 +691,27 @@ export const projects: Project[] = [
       { label: 'bitsevents.net', href: 'https://bitsevents.net', kind: 'site' },
       { label: '@bits_events.lb', href: 'https://instagram.com/bits_events.lb', kind: 'social' },
     ],
+  },
+  {
+    id: 'mss',
+    name: 'My Selling Store',
+    tagline: 'A marketplace for collectibles',
+    blurb: 'A marketplace I am building for a client. It is in progress, and its doors open soon.',
+    status: 'building',
+    year: '2026 to now',
+    role: 'Design & build, client project',
+    logo: '/brand/mss.webp',
+    cap: { face: '#FFFDF8', side: '#C9A77C' },
+    kind: 'build',
+    category: 'Marketplace',
+    world: { bg: '#FAF5EE', fg: '#14213D', accent: '#A81128' },
+    hues: ['#A81128', '#CA9B2D'],
+    badge: 'Opening soon',
+    // Still closed to the public: what it does, how it is built and its address
+    // go here once it opens.
+    highlights: [],
+    stack: [],
+    links: [],
   },
 ];
 
@@ -821,13 +869,26 @@ export interface Capability {
   title: string;
   body: string;
   points: string[];
-  glyph: string;
+  /** Which icon its key carries (Skills.tsx). */
+  icon: 'blocks' | 'database' | 'layers' | 'brain' | 'panels' | 'house' | 'users';
 }
 
 export const capabilities: Capability[] = [
   {
+    title: 'Product & delivery leadership',
+    icon: 'users',
+    body:
+      'What gets built, the team that builds it, and the client conversation about both. Product Owner and Development Team Lead at once.',
+    points: [
+      'From requirements to release note',
+      'Mentoring juniors to ownership',
+      'Code review standards that cut bugs 40%',
+      'Kanban / Jira agile delivery',
+    ],
+  },
+  {
     title: 'Software & solution architecture',
-    glyph: '⌘',
+    icon: 'blocks',
     body:
       'Designing systems that survive contact with real clients, real regulation and real data volumes, then explaining them to the people paying for them.',
     points: [
@@ -839,7 +900,7 @@ export const capabilities: Capability[] = [
   },
   {
     title: 'Enterprise backend',
-    glyph: '⛁',
+    icon: 'database',
     body:
       'Seven years inside an insurance ERP: policy administration, underwriting, claims, accounting, collections, reinsurance and the integrations around them.',
     points: [
@@ -851,7 +912,7 @@ export const capabilities: Capability[] = [
   },
   {
     title: 'Full-stack product',
-    glyph: '◧',
+    icon: 'layers',
     body:
       'Complete products built alone: database, security model, API, interface, deployment, app store. Web and mobile from one codebase.',
     points: [
@@ -863,7 +924,7 @@ export const capabilities: Capability[] = [
   },
   {
     title: 'AI integration',
-    glyph: '◍',
+    icon: 'brain',
     body:
       'AI as an engineered layer rather than a bolt-on demo: provider abstractions, structured extraction, and a fallback for every failure mode.',
     points: [
@@ -875,7 +936,7 @@ export const capabilities: Capability[] = [
   },
   {
     title: 'Interface & experience',
-    glyph: '◑',
+    icon: 'panels',
     body:
       'Products that feel like Linear or Stripe, not like enterprise software. Responsive, accessible, internationalised and RTL-ready.',
     points: [
@@ -887,7 +948,7 @@ export const capabilities: Capability[] = [
   },
   {
     title: 'Home & building automation',
-    glyph: '⌂',
+    icon: 'house',
     body:
       'The same instinct pointed at a building instead of a browser. A Zigbee mesh, a hub that keeps thinking with the internet unplugged, and a house that responds to state rather than waiting for somebody to open an app.',
     points: [
@@ -895,18 +956,6 @@ export const capabilities: Capability[] = [
       'Local-first hubs, no cloud dependency',
       'Lighting, climate, access & sensors',
       'Scenes, schedules & presence automation',
-    ],
-  },
-  {
-    title: 'Leading delivery',
-    glyph: '⌗',
-    body:
-      'Running a team and the client relationship at the same time: the technical decisions, and the conversation about them.',
-    points: [
-      'Mentoring juniors to ownership',
-      'Code review standards that cut bugs 40%',
-      'Kanban / Jira agile delivery',
-      'Direct client technical ownership',
     ],
   },
 ];
@@ -959,7 +1008,7 @@ export const marqueeItems = [
 export const statusLabel: Record<Status, string> = {
   live: 'Live',
   building: 'In development',
-  early: 'Early build',
+  delivered: 'Delivered',
 };
 
 /** The running order of the page, used by the dock, the index and the header. */

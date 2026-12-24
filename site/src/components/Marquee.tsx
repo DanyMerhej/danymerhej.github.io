@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { onScrollFrame } from '../lib/scroll';
 import type { ReactNode } from 'react';
+import { newest } from '../lib/newest';
 
 /**
  * A band of type that drifts on its own and is thrown along by the scroll:
@@ -55,7 +56,8 @@ export function VelocityBand({
     };
 
     let stop = () => {};
-    const io = new IntersectionObserver(([e]) => {
+    const io = new IntersectionObserver((entries) => {
+      const e = newest(entries);
       stop();
       // Idle at rate 0 rather than pause(): play() refuses to restart an
       // infinite animation that is running backwards.

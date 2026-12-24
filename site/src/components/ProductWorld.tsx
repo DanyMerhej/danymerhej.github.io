@@ -29,7 +29,7 @@ export function ProductWorld({
 
   const live = project.status === 'live';
   const buttons = project.links.filter(
-    (l) => l.kind === 'site' || (project.featured && (l.kind === 'store' || l.kind === 'demo')),
+    (l) => l.kind === 'site' || l.kind === 'store' || (project.featured && l.kind === 'demo'),
   );
 
   return (
@@ -119,9 +119,8 @@ export function ProductWorld({
           {project.featured && <SocialRow project={project} className="mt-8" />}
         </div>
 
-        {/* Tilts up out of the page as it arrives (index.css, .sd-phone). */}
-        <div className="sd-phone md:col-span-5">
-          <FlipPhone project={project} />
+        <div className="md:col-span-5">
+          <FlipPhone project={project} tilt />
         </div>
       </div>
     </article>

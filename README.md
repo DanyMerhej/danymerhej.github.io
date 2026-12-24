@@ -11,8 +11,8 @@ No template, no UI kit, no third-party requests at runtime. Fonts are self-hoste
 
 Mobile first, and in colour. The page has no fixed palette: every section, and every
 product, paints the whole page in its own **colour world** (background, ink and accent)
-while it holds the middle of the screen, and the change is a cross-fade because the
-three values are registered CSS custom properties. On a phone the browser toolbar follows
+while it holds the middle of the screen. Each section is a sheet with rounded top corners
+that slides over the one before it (`[data-band]` in `index.css`). On a phone the browser toolbar follows
 along. `src/lib/world.ts` holds the mechanism, `worlds` in `site.ts` the palettes.
 
 The products I own come first and get the most room:
@@ -23,12 +23,14 @@ The products I own come first and get the most room:
   number per key is its height. The build renders the whole screen into `index.html`
   (`HeroView.tsx`, `vite.config.ts`), so it is there before any script. `heroKeys` in
   `site.ts` holds the keys.
-- **Toy box**: every project's mark as a physics object. Grab, throw, shake, or tilt the
-  phone. A tap opens the project.
+- **Toy box**: the keypad's keys, one per project, loose in a tray. Grab, throw, shake, line
+  them up, or tilt the phone. A tap opens the project. The physics is all in `lib/toybox.ts`:
+  it draws between steps, so it is smooth on 90 and 120 Hz screens, and it tells a scroll
+  from a grab, so a swipe that starts on a key still moves the page.
 - **Product worlds**: one full-colour screen per product, with the real app on a phone
   that tilts up as you scroll and turns over into a playable toy of the same idea
   (`src/components/demos`): split a receipt, switch an event to Arabic, drag bookings,
-  mark a hire car, light a house, run an idle empire.
+  mark a hire car, run a house through a power cut, build an idle empire.
 - **Client builds**: the section pins and scrolling walks sideways along the row, the page
   taking each brand's colours as its card reaches the middle.
 - **Day job, skills, beyond code, about, contact**: IRIS's modules in orbit, role cards
@@ -52,10 +54,10 @@ becomes a grid and the sideways section becomes a list.
   /src
     /components   Hero, HeroView, Products (ToyBox, ProductWorld, FlipPhone), Builds, Career, Skills,
                   Beyond, About, Contact, ProjectPage, plus Nav, Menu, Curtain,
-                  Pointer, SocialRow, Marquee, Motion, Frames
+                  Pointer, SocialRow, Marquee, Motion, Frames, Mark (a logo on a key), Badge
       /demos      the six playable product toys
     /data/site.ts ALL the content: copy, projects, experience, links, colour worlds
-    /lib          world.ts (colour worlds), router.ts (/work/<id>), smooth.ts, hooks.ts
+    /lib          world.ts (colour worlds), toybox.ts (the tray), router.ts (/work/<id>), smooth.ts, hooks.ts
   /public         favicon, og image, robots, self-hosted fonts, brand marks, screenshots
   /scripts        publish, font fetcher, screenshot capture, social-image generator
 ```
@@ -75,7 +77,8 @@ Add a project, change a job description, update a link. It is all there, typed.
 A project's `kind` decides whether it is one of my products (a full-colour world, first) or
 a client build (the sideways row), `world` sets its colours, and `demo` picks its toy.
 The order of the list is the order on the page. `featured` gives a product every link it has
-(site, stores, live demo, social pages) right on its screen.
+(site, stores, live demo, social pages) right on its screen. `badge` puts a word such as
+"Opening soon" on a project that is not open yet, and `shots.more` adds phone screens to its page.
 
 ## Local development
 

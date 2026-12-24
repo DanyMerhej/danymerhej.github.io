@@ -1,6 +1,7 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import type { World } from '../data/site';
 import { worlds } from '../data/site';
+import { newest } from './newest';
 
 /**
  * The page's colour world.
@@ -108,10 +109,9 @@ export function claimWorld(id: string, world: World): () => void {
  * Each section is also a band of its own colour: it paints its world's
  * background and carries its world's ink and accent (index.css, [data-band]),
  * so its text is never caught in the wrong colours while the page changes
- * world. Where two bands meet they melt into each other, which needs each one
- * to know its neighbours' colours (paintSeams, below).
+ * world. Each band is a sheet that overlaps the end of the one before it.
  */
-const sections = new Map<HTMLElement, { sync: (inside: boolean) => void; world: World }>();
+const sections = new Map<HTMLElement, (inside: boolean) => void>();
 
 /** Claims `world` for as long as `el` crosses the centre line, and paints `el` in it. Returns the cleanup. */
 export function observeWorld(el: HTMLElement, id: string, world: World): () => void {
@@ -123,63 +123,29 @@ export function observeWorld(el: HTMLElement, id: string, world: World): () => v
       release = null;
     }
   };
-  sections.set(el, { sync, world });
+  sections.set(el, sync);
   el.dataset.band = '';
   el.style.setProperty('--bg', world.bg);
   el.style.setProperty('--fg', world.fg);
   el.style.setProperty('--accent', world.accent);
-  queueSeams();
 
-  const io = new IntersectionObserver(([e]) => sync(e.isIntersecting), { rootMargin: '-49% 0px -49% 0px' });
+  const io = new IntersectionObserver((entries) => sync(newest(entries).isIntersecting), { rootMargin: '-49% 0px -49% 0px' });
   io.observe(el);
   return () => {
     io.disconnect();
     sections.delete(el);
     delete el.dataset.band;
-    ['--bg', '--fg', '--accent', '--prev-bg', '--next-bg'].forEach((v) => el.style.removeProperty(v));
+    ['--bg', '--fg', '--accent'].forEach((v) => el.style.removeProperty(v));
     sync(false);
-    queueSeams();
   };
 }
 
 /** Brings every claim up to date now, from layout. Used once per page change. */
 export function settleWorlds(): void {
   const mid = window.innerHeight / 2;
-  sections.forEach(({ sync }, el) => {
+  sections.forEach((sync, el) => {
     const r = el.getBoundingClientRect();
     sync(r.height > 0 && r.top <= mid && r.bottom >= mid);
-  });
-  // The page just changed: the bands on show, and so their neighbours, did too.
-  queueSeams();
-}
-
-/*
- * Every band learns the colours of the bands above and below it on the page,
- * for the blend at each join. Batched to the end of the current task, so a
- * page full of sections mounting at once is one pass, and a page change has
- * its joins in place before the browser takes its picture of it.
- */
-let seamsQueued = false;
-function queueSeams() {
-  if (seamsQueued) return;
-  seamsQueued = true;
-  queueMicrotask(() => {
-    seamsQueued = false;
-    paintSeams();
-  });
-}
-
-function paintSeams() {
-  // Only bands on show: the home page's stay mounted, hidden, behind a project.
-  const bands = [...sections.entries()]
-    .filter(([el]) => el.isConnected && el.getClientRects().length > 0)
-    .sort(([a], [b]) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
-  bands.forEach(([el], i) => {
-    // Above the first band is the page's own colour, e.g. a project's.
-    el.style.setProperty('--prev-bg', (bands[i - 1]?.[1].world ?? base).bg);
-    const next = bands[i + 1]?.[1].world;
-    if (next) el.style.setProperty('--next-bg', next.bg);
-    else el.style.removeProperty('--next-bg');
   });
 }
 

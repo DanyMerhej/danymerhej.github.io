@@ -30,8 +30,6 @@ const START: Appt[] = [
   { id: 'd', service: 'Brows', client: 'Nadine', col: 0, row: 3, len: 1, status: 1, colour: '#8FD3FF' },
 ];
 
-const ROW = 46;
-
 function clash(list: Appt[], me: Appt, col: number, row: number) {
   return list.some((o) => o.id !== me.id && o.col === col && row < o.row + o.len && o.row < row + me.len);
 }
@@ -39,11 +37,13 @@ function clash(list: Appt[], me: Appt, col: number, row: number) {
 function Block({
   appt,
   colW,
+  rowH,
   onDrop,
   onTap,
 }: {
   appt: Appt;
   colW: number;
+  rowH: number;
   onDrop: (a: Appt, col: number, row: number) => boolean;
   onTap: (a: Appt) => void;
 }) {
@@ -62,9 +62,9 @@ function Block({
         x,
         y,
         left: appt.col * colW + 3,
-        top: appt.row * ROW + 2,
+        top: appt.row * rowH + 2,
         width: colW - 6,
-        height: appt.len * ROW - 4,
+        height: appt.len * rowH - 4,
         background: appt.colour,
         touchAction: 'none',
       }}
@@ -74,13 +74,13 @@ function Block({
       onDragStart={() => (moved.current = true)}
       onDragEnd={() => {
         const col = Math.max(0, Math.min(STAFF.length - 1, Math.round((appt.col * colW + x.get()) / colW)));
-        const row = Math.max(0, Math.min(HOURS.length - appt.len, Math.round((appt.row * ROW + y.get()) / ROW)));
+        const row = Math.max(0, Math.min(HOURS.length - appt.len, Math.round((appt.row * rowH + y.get()) / rowH)));
         const ok = onDrop(appt, col, row);
         if (ok) {
           // The block's slot changed underneath it; keep it where the finger left
           // it, then let it settle into the new slot.
           x.set(appt.col * colW + x.get() - col * colW);
-          y.set(appt.row * ROW + y.get() - row * ROW);
+          y.set(appt.row * rowH + y.get() - row * rowH);
         } else {
           setShake((s) => s + 1);
         }
@@ -89,15 +89,15 @@ function Block({
         setTimeout(() => (moved.current = false), 0);
       }}
       onTap={() => !moved.current && onTap(appt)}
-      className="absolute cursor-grab overflow-hidden rounded-lg p-1.5 text-[#2A0F06] active:cursor-grabbing"
+      className="absolute cursor-grab overflow-hidden rounded-lg p-1 pl-1.5 leading-tight text-[#2A0F06] active:cursor-grabbing"
     >
       <div className="flex items-start justify-between gap-1">
         <p className="text-[11px] font-bold leading-tight">{appt.service}</p>
         <GripVertical className="h-3 w-3 shrink-0 opacity-50" />
       </div>
-      <p className="truncate text-[9.5px] font-medium opacity-80">{appt.client}</p>
+      <p className="truncate text-[9.5px] leading-tight font-medium opacity-80">{appt.client}</p>
       <span
-        className="mt-1 inline-block rounded-full px-1.5 py-[1px] text-[8.5px] font-semibold"
+        className="-mx-0.5 mt-0.5 block w-fit  whitespace-nowrap rounded-full px-1.5 py-[1px] text-[8px] font-semibold tracking-tight"
         style={{ background: status.colour }}
       >
         {status.label}
@@ -111,12 +111,13 @@ export function SalonDemo() {
   const [appts, setAppts] = useState(START);
   const [toast, setToast] = useState<string | null>(null);
   const grid = useRef<HTMLDivElement>(null);
-  const [colW, setColW] = useState(72);
+  const [cell, setCell] = useState({ w: 72, h: 46 });
 
   useLayoutEffect(() => {
     const el = grid.current;
     if (!el) return;
-    const measure = () => setColW(el.clientWidth / STAFF.length);
+    // The day fills whatever height the phone has, so the hours stay easy to hit.
+    const measure = () => setCell({ w: el.clientWidth / STAFF.length, h: el.clientHeight / HOURS.length });
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
@@ -146,7 +147,7 @@ export function SalonDemo() {
   };
 
   return (
-    <div className="relative flex h-full flex-col bg-[#FFF7F0] px-3 pb-4 pt-10 font-sans text-[#3A1606]">
+    <div className="relative flex h-full flex-col bg-[#FFF7F0] px-3 pb-14 pt-10 font-sans text-[#3A1606]">
       <div className="flex items-center justify-between">
         <p className="font-display text-[19px] font-bold tracking-tight">Today</p>
         <span className="rounded-full bg-[#3A1606] px-2.5 py-1 text-[10px] font-semibold text-[#FFB86B]">
@@ -163,25 +164,25 @@ export function SalonDemo() {
         ))}
       </div>
 
-      <div className="relative mt-1 flex">
-        <div className="w-9 shrink-0">
+      <div className="relative mt-1 flex min-h-0 flex-1">
+        <div className="flex w-9 shrink-0 flex-col">
           {HOURS.map((h) => (
-            <p key={h} className="font-mono text-[9px] text-black/40" style={{ height: ROW }}>
+            <p key={h} className="flex-1 font-mono text-[9px] text-black/40">
               {h}
             </p>
           ))}
         </div>
-        <div ref={grid} className="relative flex-1 rounded-xl bg-white" style={{ height: ROW * HOURS.length }}>
+        <div ref={grid} className="relative flex-1 rounded-xl bg-white">
           {HOURS.map((h, i) => (
-            <div key={h} className="absolute inset-x-0 border-t border-black/[0.06]" style={{ top: i * ROW }} />
+            <div key={h} className="absolute inset-x-0 border-t border-black/[0.06]" style={{ top: i * cell.h }} />
           ))}
           {STAFF.map((s, i) =>
             i === 0 ? null : (
-              <div key={s} className="absolute inset-y-0 border-l border-black/[0.06]" style={{ left: i * colW }} />
+              <div key={s} className="absolute inset-y-0 border-l border-black/[0.06]" style={{ left: i * cell.w }} />
             ),
           )}
           {appts.map((a) => (
-            <Block key={a.id} appt={a} colW={colW} onDrop={onDrop} onTap={onTap} />
+            <Block key={a.id} appt={a} colW={cell.w} rowH={cell.h} onDrop={onDrop} onTap={onTap} />
           ))}
         </div>
       </div>

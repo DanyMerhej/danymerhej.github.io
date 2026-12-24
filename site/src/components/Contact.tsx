@@ -43,8 +43,8 @@ export function Contact() {
         </Mask>
 
         <p className="lede pretty mt-8 max-w-2xl text-fg/85">
-          Open to senior engineering and technical leadership roles, architecture consulting, and product work where
-          the whole thing needs building rather than just a screen.
+          Open to product and technical leadership, architecture consulting, and product work where the whole thing
+          needs building rather than just a screen.
         </p>
 
         {/* WhatsApp first: it is where I answer fastest. Email sits right beside it. */}
@@ -58,14 +58,14 @@ export function Contact() {
               data-cursor="Chat"
             >
               <WhatsAppIcon className="h-6 w-6 shrink-0" />
-              Message me on WhatsApp
+              <span className="whitespace-nowrap max-[400px]:text-[1.02rem] max-[400px]:tracking-tight">Message me on WhatsApp</span>
               <ArrowUpRight className="h-5 w-5 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
           </Magnetic>
           <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-3">
             <a
               href={`mailto:${profile.email}`}
-              className="btn-solid h-14 min-w-0 gap-2 px-4 text-[0.95rem] sm:px-6"
+              className="btn-solid h-14 min-w-0 gap-2 px-4 text-[0.95rem] max-[400px]:gap-1.5 max-[400px]:px-3 max-[400px]:text-[0.83rem] sm:px-6"
               data-cursor="Write"
             >
               <Mail className="h-5 w-5 shrink-0" />

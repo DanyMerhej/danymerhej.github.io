@@ -31,10 +31,10 @@ export function Career() {
           <span className="block">One company.</span>
         </Mask>
         <Mask as="p" delay={0.12} className="serif-i h-section max-w-5xl text-accent">
-          <span className="block">Intern to team lead.</span>
+          <span className="block">Intern to product owner.</span>
         </Mask>
         <p className="lede pretty mt-8 max-w-2xl">
-          <Words text="At Pixel Software Solutions I lead the team behind IRIS, an enterprise insurance ERP that more than 30 companies across the Middle East, Africa and Europe run their operations on." />
+          <Words text="At Pixel Software Solutions I am Product Owner and Development Team Lead. My team is behind IRIS, an enterprise insurance ERP that more than 30 companies across the Middle East, Africa and Europe run their operations on." />
         </p>
       </div>
 

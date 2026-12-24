@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { Citrus, Coffee, Cpu, Moon, Rocket, Truck, TrendingUp } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { newest } from '../../lib/newest';
 
 const BUSINESSES = [
   { name: 'Lemonade stand', icon: Citrus, cost: 0, rate: 1, colour: '#FFE066' },
@@ -40,7 +41,8 @@ export function StackDemo({ active = true }: { active?: boolean }) {
     const el = box.current;
     if (!el || !active) return;
     let id = 0;
-    const io = new IntersectionObserver(([e]) => {
+    const io = new IntersectionObserver((entries) => {
+      const e = newest(entries);
       window.clearInterval(id);
       if (e.isIntersecting) id = window.setInterval(() => setCash((c) => c + perSec / 4), 250);
     });

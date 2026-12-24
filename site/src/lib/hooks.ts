@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { World } from '../data/site';
 import { pauseScroll } from './smooth';
 import { observeWorld } from './world';
+import { newest } from './newest';
 
 export function useMediaQuery(query: string): boolean {
   const [matches, setMatches] = useState(() =>
@@ -65,7 +66,7 @@ export function useInCentre<T extends HTMLElement>(
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const observer = new IntersectionObserver(([entry]) => setInside(entry.isIntersecting), {
+    const observer = new IntersectionObserver((entries) => setInside(newest(entries).isIntersecting), {
       rootMargin: margin,
     });
     observer.observe(el);
@@ -82,7 +83,7 @@ export function useOnScreen<T extends Element>(ref: React.RefObject<T>, margin =
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const observer = new IntersectionObserver(([entry]) => setOn(entry.isIntersecting), {
+    const observer = new IntersectionObserver((entries) => setOn(newest(entries).isIntersecting), {
       rootMargin: margin,
     });
     observer.observe(el);

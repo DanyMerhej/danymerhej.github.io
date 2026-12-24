@@ -1,10 +1,11 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Cloud, CloudOff, Lightbulb, Instagram, Radio } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Cloud, CloudOff, Lightbulb, Instagram, Radio } from 'lucide-react';
 import { useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import type { Venture } from '../data/site';
 import { capabilities, ventures, worlds } from '../data/site';
 import { useWorld } from '../lib/hooks';
+import { scrollToId } from '../lib/smooth';
 import { Mask, Rise, Words } from './Motion';
 
 const home = capabilities.find((c) => c.title.toLowerCase().includes('automation'));
@@ -55,6 +56,11 @@ export function Beyond() {
                 </li>
               ))}
             </ul>
+            <p className="prose-body pretty mt-6">It started with my own house. It is an app now, called Beityy.</p>
+            <button type="button" onClick={() => scrollToId('work-beityy')} className="btn-solid group mt-5">
+              Meet Beityy
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </button>
           </div>
           <div className="md:col-span-7">
             <House />
@@ -91,11 +97,13 @@ function House() {
     on.forEach((r, i) => setTimeout(() => setPulse({ id: Date.now() + i, room: r }), i * 120));
   };
 
-  const hub = { x: 50, y: 55 };
+  const hub = { x: 52, y: 55 };
+  /** Where a room's lamp hangs: by the outer wall, clear of the hub in the middle. */
+  const lamp = (r: (typeof ROOMS)[number]) => ({ x: r.x + r.w - 9, y: r.y ? r.y + r.h - 11 : 11 });
 
   return (
     <div>
-      <div className="relative aspect-[10/8] w-full overflow-hidden rounded-[1.75rem] border-2 border-fg/15 bg-[#091024]">
+      <div className="relative aspect-[10/8] w-full overflow-hidden rounded-[1.75rem] bg-[#050a1a] ring-[6px] ring-inset ring-[#1b2750]">
         {ROOMS.map((r) => {
           const on = lit.has(r.id);
           return (
@@ -105,22 +113,31 @@ function House() {
               onClick={() => toggle(r.id)}
               aria-pressed={on}
               aria-label={`${r.name} lights`}
-              className="absolute border border-white/10 text-left transition-colors duration-700"
+              className="absolute text-left"
               style={{
                 left: `${r.x}%`,
                 top: `${r.y}%`,
                 width: `${r.w}%`,
                 height: `${r.h}%`,
-                background: on
-                  ? 'radial-gradient(circle at 50% 45%, rgba(255,200,97,0.75), rgba(255,170,60,0.18) 60%, rgba(9,16,36,0.2))'
-                  : 'rgba(255,255,255,0.02)',
               }}
             >
-              <span className={`absolute left-3 top-3 text-[12px] font-semibold ${on ? 'text-[#2A1A00]' : 'text-white/60'}`}>
+              {/* The floor, and the lamp's light on it, faded rather than repainted. */}
+              <span aria-hidden="true" className="absolute inset-[3px] overflow-hidden rounded-[10px] bg-[#101a3a]">
+                <span
+                  className="absolute inset-0 transition-opacity duration-700"
+                  style={{
+                    opacity: on ? 1 : 0,
+                    background: `radial-gradient(120% 130% at ${r.y ? '84% 78%' : '84% 20%'}, #FFD98A, #F0A23C 34%, #7A4A2A 72%, #3A2A3A)`,
+                  }}
+                />
+              </span>
+              <span
+                className={`absolute left-4 text-[12.5px] font-semibold transition-colors duration-500 ${r.y ? 'bottom-4' : 'top-4'} ${on ? 'text-white' : 'text-white/60'}`}
+              >
                 {r.name}
               </span>
               <motion.span
-                className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full"
+                className={`absolute right-4 flex h-9 w-9 items-center justify-center rounded-full ${r.y ? 'bottom-4' : 'top-4'}`}
                 animate={{
                   backgroundColor: on ? '#FFC861' : 'rgba(255,255,255,0.08)',
                   boxShadow: on ? '0 0 30px 8px rgba(255,200,97,0.6)' : '0 0 0 0 rgba(0,0,0,0)',
@@ -140,8 +157,8 @@ function House() {
               key={r.id}
               x1={hub.x}
               y1={hub.y}
-              x2={r.x + r.w - 8}
-              y2={r.y + r.h - 10}
+              x2={lamp(r).x}
+              y2={lamp(r).y}
               stroke="#8FB8FF"
               strokeOpacity={0.35}
               strokeWidth={0.4}
@@ -158,7 +175,7 @@ function House() {
                   r={1.4}
                   fill="#C6F94E"
                   initial={{ cx: hub.x, cy: hub.y, opacity: 1 }}
-                  animate={{ cx: r.x + r.w - 8, cy: r.y + r.h - 10, opacity: [1, 1, 0] }}
+                  animate={{ cx: lamp(r).x, cy: lamp(r).y, opacity: [1, 1, 0] }}
                   transition={{ duration: 0.55, ease: 'easeOut' }}
                 />
               );

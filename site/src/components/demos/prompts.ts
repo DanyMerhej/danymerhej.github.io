@@ -5,6 +5,6 @@ export const demoPrompt: Record<DemoId, string> = {
   event: 'Switch event type and language',
   salon: 'Drag the bookings around',
   rent: 'Mark the car, then return it',
-  home: 'Light up the house',
+  home: 'Run the house',
   stack: 'Tap to build an empire',
 };

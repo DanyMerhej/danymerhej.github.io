@@ -5,6 +5,7 @@ import type { Project } from '../data/site';
 import { chapters, profile, projects } from '../data/site';
 import { useOverlayHistory, useScrollLock } from '../lib/hooks';
 import { WhatsAppIcon } from './Icons';
+import { Mark } from './Mark';
 import { scrollToId, scrollToY } from '../lib/smooth';
 
 const EASE = [0.76, 0, 0.24, 1] as const;
@@ -166,11 +167,8 @@ function ProjectList({
               onClick={(e) => onPick(p, e.clientX, e.clientY)}
               className="group flex w-full items-center gap-3 rounded-2xl p-1.5 text-left transition-colors hover:bg-bg/10"
             >
-              <span
-                className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl"
-                style={{ background: 'linear-gradient(150deg, #1D1B24, #0B0A10)' }}
-              >
-                <img src={p.logo} alt="" width={64} height={64} className="h-full w-full object-contain p-1.5" />
+              <span className="h-11 w-11 shrink-0">
+                <Mark project={p} size={64} lazy={false} />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[15px] font-semibold">{p.name}</span>

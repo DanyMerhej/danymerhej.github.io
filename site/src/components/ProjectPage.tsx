@@ -8,8 +8,11 @@ import { setBaseWorld, settleWorlds } from '../lib/world';
 import { FlipPhone } from './FlipPhone';
 import { Browser, Phone, Shot } from './Frames';
 import { LinkIcon } from './LinkIcon';
+import { Mark } from './Mark';
 import { Letters, Rise } from './Motion';
 import { SocialRow } from './SocialRow';
+import { Badge } from './Badge';
+import { Teaser } from './Teaser';
 
 /** Splits a paragraph at sentence ends, so the long write-ups can be set in shorter pieces. */
 function sentences(text: string): string[] {
@@ -58,7 +61,7 @@ export function ProjectPage({
     };
   }, [project]);
 
-  const [lead, ...rest] = sentences(project.engineering);
+  const [lead, ...rest] = sentences(project.engineering ?? '');
   const paragraphs = chunk(rest, 3).map((s) => s.join(' '));
   const desktop = project.shots?.desktop;
   const site = project.links.find((l) => l.kind === 'site');
@@ -123,15 +126,8 @@ export function ProjectPage({
               the outer rolls away with the scroll (index.css, .sd-roll), the
               inner pops in once when the page opens. */}
           <span className="sd-roll shrink-0 md:absolute md:right-12 md:top-32">
-            <span
-              data-vt-target
-              className="enter-pop flex h-[4.5rem] w-[4.5rem] items-center justify-center overflow-hidden rounded-[1.4rem] sm:h-24 sm:w-24 sm:rounded-[1.8rem] md:h-44 md:w-44 md:rounded-[2.4rem]"
-              style={{
-                background: 'linear-gradient(150deg, #1D1B24, #0B0A10)',
-                boxShadow: `0 24px 50px -20px ${project.hues[0]}, inset 0 0 0 2px ${project.hues[0]}55`,
-              }}
-            >
-              <img src={project.logo} alt="" width={320} height={320} className="h-full w-full object-contain p-2.5 sm:p-3 md:p-5" />
+            <span data-vt-target className="enter-pop block h-[4.75rem] w-[4.75rem] sm:h-24 sm:w-24 md:h-44 md:w-44">
+              <Mark project={project} size={320} lazy={false} />
             </span>
           </span>
 
@@ -159,14 +155,24 @@ export function ProjectPage({
             ['Role', project.role],
             ['When', project.year],
             ['Status', statusLabel[project.status]],
-            ['Built with', `${project.stack.length} tools`],
+            ...(project.stack.length ? [['Built with', `${project.stack.length} tools`]] : []),
           ].map(([k, v], n) => (
-            <div key={k} className="enter-rise card bg-fg/[0.08] p-4" style={{ '--d': `${0.65 + n * 0.06}s` } as CSSProperties}>
+            <div
+              key={k}
+              className="enter-rise card bg-fg/[0.08] p-4 max-sm:odd:last:col-span-2"
+              style={{ '--d': `${0.65 + n * 0.06}s` } as CSSProperties}
+            >
               <dt className="text-[12.5px] font-semibold opacity-60">{k}</dt>
               <dd className="mt-1 text-[15.5px] font-semibold leading-snug">{v}</dd>
             </div>
           ))}
         </dl>
+
+        {project.badge && project.shots && (
+          <p className="enter-rise mt-8 h-12 w-fit" style={{ '--d': '0.85s' } as CSSProperties}>
+            <Badge project={project} />
+          </p>
+        )}
 
         {buttons.length > 0 && (
           <div className="mt-8 flex flex-wrap gap-2">
@@ -211,58 +217,84 @@ export function ProjectPage({
           )}
         </div>
       )}
-
-      {/* What it does */}
-      <section className="gutter py-16 md:py-24">
-        <h2 className="display text-[clamp(2.4rem,9vw,4.8rem)]">What it does</h2>
-        <ol className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {project.highlights.map((h, n) => (
-            <Rise key={h} delay={Math.min(n, 4) * 0.05} className="card flex gap-4 bg-fg/[0.08] p-5 sm:p-6">
-              <span className="font-display text-[2.2rem] font-extrabold leading-none text-fg/35">
-                {String(n + 1).padStart(2, '0')}
-              </span>
-              <p className="pretty text-[16px] leading-snug">{h}</p>
-            </Rise>
-          ))}
-        </ol>
-      </section>
-
-      {/* The engineering */}
-      <section className="gutter py-16 md:py-24">
-        <h2 className="display text-[clamp(2.4rem,9vw,4.8rem)]">How it was built</h2>
-        <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-12">
-          <Rise className="md:col-span-5">
-            <blockquote className="serif-i border-l-4 border-fg pl-5 text-[clamp(1.7rem,6vw,2.6rem)] leading-[1.15]">
-              {lead}
-            </blockquote>
-          </Rise>
-          <div className="space-y-5 md:col-span-7">
-            {paragraphs.map((p, n) => (
-              <Rise key={n} delay={n * 0.05}>
-                <p className="prose-body pretty text-fg/85">{p}</p>
+      {!project.shots && !project.demo && (
+        <Rise className="gutter py-10 md:py-16">
+          <Teaser project={project} className="h-[min(70svh,34rem)] w-full rounded-[2rem]" />
+        </Rise>
+      )}
+      {project.shots?.more && (
+        <div className="pb-10 md:pb-16">
+          <div className="no-bar flex snap-x snap-mandatory gap-6 overflow-x-auto px-[14vw] pb-16 md:justify-center md:gap-14 md:px-0">
+            {project.shots.more.map((s, n) => (
+              <Rise key={s.src} delay={n * 0.08} className="shrink-0 snap-center">
+                <Phone glow={project.hues[0]} status={s.src}>
+                  <Shot src={s.src} alt={s.alt} />
+                </Phone>
               </Rise>
             ))}
           </div>
+          {project.shots.note && <p className="gutter -mt-4 text-center text-[14px] opacity-70">{project.shots.note}</p>}
         </div>
-      </section>
+      )}
+
+      {/* What it does */}
+      {project.highlights.length > 0 && (
+        <section className="gutter py-16 md:py-24">
+          <h2 className="display text-[clamp(2.4rem,9vw,4.8rem)]">What it does</h2>
+          <ol className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {project.highlights.map((h, n) => (
+              <Rise key={h} delay={Math.min(n, 4) * 0.05} className="card flex gap-4 bg-fg/[0.08] p-5 sm:p-6">
+                <span className="font-display text-[2.2rem] font-extrabold leading-none text-fg/35">
+                  {String(n + 1).padStart(2, '0')}
+                </span>
+                <p className="pretty text-[16px] leading-snug">{h}</p>
+              </Rise>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      {/* The engineering */}
+      {project.engineering && (
+        <section className="gutter py-16 md:py-24">
+          <h2 className="display text-[clamp(2.4rem,9vw,4.8rem)]">How it was built</h2>
+          <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-12">
+            <Rise className="md:col-span-5">
+              <blockquote className="serif-i border-l-4 border-fg pl-5 text-[clamp(1.7rem,6vw,2.6rem)] leading-[1.15]">
+                {lead}
+              </blockquote>
+            </Rise>
+            <div className="space-y-5 md:col-span-7">
+              {paragraphs.map((p, n) => (
+                <Rise key={n} delay={n * 0.05}>
+                  <p className="prose-body pretty text-fg/85">{p}</p>
+                </Rise>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Built with */}
-      <section className="gutter py-16 md:py-24">
-        <h2 className="display text-[clamp(2.4rem,9vw,4.8rem)]">Built with</h2>
-        <ul className="mt-8 flex flex-wrap gap-2.5">
-          {project.stack.map((s, n) => (
-            <Rise
-              key={s}
-              as="li"
-              delay={Math.min(n, 12) * 0.04}
-              className="rounded-2xl bg-fg px-4 py-3 text-[16px] font-semibold text-bg"
-            >
-              {s}
-            </Rise>
-          ))}
-        </ul>
-      </section>
+      {project.stack.length > 0 && (
+        <section className="gutter py-16 md:py-24">
+          <h2 className="display text-[clamp(2.4rem,9vw,4.8rem)]">Built with</h2>
+          <ul className="mt-8 flex flex-wrap gap-2.5">
+            {project.stack.map((s, n) => (
+              <Rise
+                key={s}
+                as="li"
+                delay={Math.min(n, 12) * 0.04}
+                className="rounded-2xl bg-fg px-4 py-3 text-[16px] font-semibold text-bg"
+              >
+                {s}
+              </Rise>
+            ))}
+          </ul>
+        </section>
+      )}
 
+      {project.stack.length === 0 && <div className="h-16 md:h-24" />}
       <NextBand next={next} onOpen={onOpen} />
     </main>
   );

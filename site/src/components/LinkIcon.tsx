@@ -1,9 +1,9 @@
-import { Facebook, Github, Globe, Instagram, Play, Smartphone, Youtube } from 'lucide-react';
+import { Facebook, Github, Globe, Instagram, Play, Youtube } from 'lucide-react';
 import type { ProjectLink } from '../data/site';
-import { TikTokIcon } from './Icons';
+import { AppleIcon, PlayStoreIcon, TikTokIcon } from './Icons';
 
-export function LinkIcon({ link, className }: { link: Pick<ProjectLink, 'kind' | 'network'>; className?: string }) {
-  if (link.kind === 'store') return <Smartphone className={className} />;
+export function LinkIcon({ link, className }: { link: Pick<ProjectLink, 'kind' | 'network' | 'store'>; className?: string }) {
+  if (link.kind === 'store') return link.store === 'google' ? <PlayStoreIcon className={className} /> : <AppleIcon className={className} />;
   if (link.kind === 'demo') return <Play className={className} />;
   if (link.kind === 'code') return <Github className={className} />;
   if (link.kind === 'social') {

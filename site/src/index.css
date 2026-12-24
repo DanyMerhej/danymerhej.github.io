@@ -27,53 +27,33 @@
     --fg: #15121f;
     --accent: #5b3df5;
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-    /* How far each side of a join between two sections the colours blend. */
-    --seam: 96px;
+    /* How far each section's rounded top overlaps the one before it. */
+    --sheet: 2rem;
   }
   @media (min-width: 768px) {
     :root {
-      --seam: 140px;
+      --sheet: 3.25rem;
     }
   }
 
   /*
-   * A section in its own colours (lib/world.ts sets the variables). Where two
-   * sections meet, each fades its edge halfway towards the other, so the page
-   * melts from one colour into the next across the join instead of meeting
-   * at a line. The fades are overlays on top of whatever the section draws
-   * (a shader, a stage), kept to its padding, and painted once: nothing about
-   * them runs while the page scrolls.
+   * A section in its own colours (lib/world.ts sets the variables). Each one is
+   * a sheet laid over the end of the section before it: a rounded top edge and
+   * the faintest shadow, so two strong colours meet at a clean line instead of
+   * mixing into mud. Drawn once; nothing about it runs while the page scrolls.
    */
   [data-band] {
     position: relative;
     color: var(--fg);
     background-color: var(--bg);
   }
-  [data-band]::before,
-  [data-band]::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    z-index: 1;
-    height: var(--seam);
-    pointer-events: none;
-  }
-  [data-band]::before {
-    top: 0;
-    background: linear-gradient(
-      to bottom,
-      color-mix(in oklab, var(--prev-bg, var(--bg)) 50%, var(--bg)),
-      transparent
-    );
-  }
-  [data-band]::after {
-    bottom: 0;
-    background: linear-gradient(
-      to top,
-      color-mix(in oklab, var(--next-bg, var(--bg)) 50%, var(--bg)),
-      transparent
-    );
+  [data-band]:not(#top) {
+    margin-top: calc(var(--sheet) * -1);
+    /* A jump lands under the curve, not on it. */
+    scroll-margin-top: calc(var(--sheet) * -1);
+    border-radius: var(--sheet) var(--sheet) 0 0;
+    box-shadow: 0 -14px 34px -22px rgb(0 0 0 / 0.45);
+    overflow: clip;
   }
 
   html {
@@ -96,6 +76,12 @@
   ::selection {
     background: var(--accent);
     color: var(--bg);
+  }
+
+  h2,
+  h3,
+  .serif-i {
+    text-wrap: balance;
   }
 
   :focus-visible {
@@ -139,6 +125,11 @@
 
   .h-section {
     font-size: clamp(2.7rem, 11.5vw, 7.2rem);
+  }
+
+  /* The italic second line of a heading, when it is long enough to wrap. */
+  .serif-i.h-section {
+    line-height: 0.98;
   }
 
   .h-project {
@@ -214,15 +205,15 @@
   .rv-mask {
     display: block;
     overflow: hidden;
-    padding-bottom: 0.16em;
-    margin-bottom: -0.16em;
+    padding-bottom: 0.24em;
+    margin-bottom: -0.24em;
   }
   /* 2D transforms at rest: a 3D one would make every unrevealed line its own
      compositor layer for the whole visit. The transition is promoted anyway. */
   .rv-mask > .rv-in {
     display: block;
     transform: translateY(110%);
-    transition: transform 1s var(--ease-out) var(--d, 0s);
+    transition: transform 0.8s var(--ease-out) var(--d, 0s);
   }
   .rv-word {
     display: inline-block;
@@ -244,8 +235,8 @@
     opacity: 0;
     transform: translateY(26px);
     transition:
-      opacity 0.9s var(--ease-out) var(--d, 0s),
-      transform 0.9s var(--ease-out) var(--d, 0s);
+      opacity 0.55s var(--ease-out) var(--d, 0s),
+      transform 0.7s var(--ease-out) var(--d, 0s);
   }
   [data-shown='true'] > .rv-in,
   [data-shown='true'] .rv-word > .rv-in,
@@ -340,6 +331,9 @@
   .bar-breathe {
     animation: bar-breathe 6s ease-in-out infinite alternate;
   }
+  .orb-eye {
+    animation: orb-blink 4.4s linear infinite;
+  }
   .pulse-soft {
     animation: pulse-soft 1.2s ease-in-out infinite;
   }
@@ -389,6 +383,16 @@
   }
   to {
     transform: scaleX(0.72);
+  }
+}
+@keyframes orb-blink {
+  0%,
+  93%,
+  100% {
+    transform: none;
+  }
+  96.5% {
+    transform: scaleY(0.12);
   }
 }
 @keyframes pulse-soft {
@@ -467,7 +471,7 @@
     .sd-track {
       animation: track-x linear both;
       animation-timeline: --builds;
-      animation-range: contain 0% contain 100%;
+      animation-range: contain 3% contain 98%;
     }
 
     /* The lens: the whole iris turns, the blades open. */
@@ -837,6 +841,87 @@ html[data-vt='back']::view-transition-new(root) {
   100% {
     opacity: 1;
   }
+}
+
+/*
+ * The same keys seen from straight above: a face, and a rim of the key's sides
+ * round it, a little deeper at the front. Nothing in it says which way is up
+ * except the mark, so a key can lie at any angle in the tray.
+ */
+.cap {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 27%;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--side), #fff 16%), var(--side) 55%);
+  box-shadow: 0 0 0 1px rgb(20 12 50 / 0.12), 0 0 14px rgb(40 28 90 / 0.28);
+}
+.cap-face {
+  position: absolute;
+  inset: 4.5% 7% 11%;
+  overflow: hidden;
+  border-radius: 24%;
+  background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--face), #fff 14%), var(--face) 62%);
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.2);
+  transition: transform 0.16s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+.cap-word {
+  width: auto;
+  border-radius: 14px;
+}
+.cap-word > .cap-face {
+  position: relative;
+  inset: auto;
+  display: flex;
+  height: calc(100% - 8px);
+  align-items: center;
+  border-radius: 11px;
+  border: 0;
+  margin: 0 4px;
+  top: 2.5px;
+}
+
+/* The tray they lie in: the keypad's own plate and well. */
+.tray {
+  padding: 10px;
+  border-radius: 2.25rem;
+  background: linear-gradient(135deg, #fff, #ece9f6);
+  box-shadow: 0 5px 0 #c9c5dc, 0 9px 0 #bcb7d2, 0 34px 50px -26px rgb(48 38 98 / 0.5);
+}
+.tray-well {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.65rem;
+  color: #1b1433;
+  background: #d8d4e8;
+  box-shadow: inset 0 5px 12px rgb(48 38 98 / 0.2);
+  /* The empty space scrolls the page. */
+  touch-action: pan-y;
+}
+.toy {
+  position: relative;
+  display: block;
+  cursor: grab;
+  /* A swipe up or down over a key may still scroll the page: lib/toybox.ts
+     decides on the first movement, and keeps the browser out of a real grab. */
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.toy-loose {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  will-change: transform;
+}
+.toy[data-held] {
+  cursor: grabbing;
+}
+.toy[data-held] .cap-face {
+  transform: translateY(2%) scale(0.95);
 }
 
 /* The word that the key finishes the sentence with, on a cap of the same colour. */

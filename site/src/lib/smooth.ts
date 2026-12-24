@@ -98,15 +98,18 @@ export function scrollToY(y: number, immediate = false): void {
 }
 
 export function scrollToId(id: string, immediate = false): void {
-  const el = document.getElementById(id);
-  if (!el) return;
+  const named = document.getElementById(id);
+  if (!named) return;
+  // The coloured sheet itself, whose scroll-margin-top (index.css) puts the
+  // landing just under its curved edge.
+  const el = named.matches('[data-band]') ? named : named.querySelector<HTMLElement>('[data-band]') ?? named;
   if (immediate) {
     lenis?.resize();
-    if (lenis) lenis.scrollTo(el, { immediate: true, force: true, offset: 0 });
+    if (lenis) lenis.scrollTo(el, { immediate: true, force: true });
     else el.scrollIntoView({ behavior: 'auto', block: 'start' });
     return;
   }
   const release = holdUntilLanded(id);
-  if (lenis) lenis.scrollTo(el, { force: true, offset: 0, onComplete: release });
+  if (lenis) lenis.scrollTo(el, { force: true, onComplete: release });
   else el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }

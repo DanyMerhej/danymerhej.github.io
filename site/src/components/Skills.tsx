@@ -1,11 +1,36 @@
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Blocks,
+  BrainCircuit,
+  Database,
+  House,
+  Layers,
+  PanelsTopLeft,
+  Users,
+} from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { useRef, useState } from 'react';
+import type { CSSProperties } from 'react';
+import type { Capability } from '../data/site';
 import { capabilities, toolkit, worlds } from '../data/site';
 import { useWorld } from '../lib/hooks';
 import { Mask, Rise, Words } from './Motion';
 
 const CARD = ['#FFFFFF', '#C6F94E', '#F0A6E0', '#FFB86B', '#8FB8FF', '#FFD166', '#C6A8FF'];
+/** The sides of a key in each of those colours. */
+const SIDE = ['#B9B5CC', '#7FA81F', '#B4629F', '#BF7420', '#4F76B8', '#BE901C', '#7E5CC4'];
+
+const ICONS: Record<Capability['icon'], LucideIcon> = {
+  blocks: Blocks,
+  database: Database,
+  layers: Layers,
+  brain: BrainCircuit,
+  panels: PanelsTopLeft,
+  house: House,
+  users: Users,
+};
 
 /**
  * What I do, as cards you swipe through rather than a list you scroll past,
@@ -38,9 +63,7 @@ export function Skills() {
         </p>
 
         <div className="mt-10 flex items-center justify-between gap-4">
-          <p className="text-[15px] text-fg/70">
-            {capabilities.length} things I am good at. Swipe through.
-          </p>
+          <p className="text-[15px] text-fg/70">{capabilities.length} things I am good at. Swipe through.</p>
           <div className="hidden gap-2 sm:flex">
             <button type="button" onClick={() => nudge(-1)} aria-label="Previous" className="btn-ghost h-12 w-12 px-0">
               <ArrowLeft className="h-5 w-5" />
@@ -56,37 +79,44 @@ export function Skills() {
           cards carry no offset that could poke out of it, and the padding gives
           the hover lift room. */}
       <Rise>
-      <ul
-        ref={rail}
-        className="no-bar mt-6 flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-smooth px-5 py-3 sm:px-8 lg:px-12"
-      >
-        {capabilities.map((c, i) => (
-          <li
-            key={c.title}
-            className="flex w-[82vw] max-w-[380px] shrink-0 snap-center flex-col rounded-[2rem] p-6 text-[#13101C] transition-transform duration-300 ease-out sm:snap-start [@media(hover:hover)]:hover:-translate-y-1.5"
-            style={{ background: CARD[i % CARD.length] }}
-          >
-            <div className="flex items-start justify-between">
-              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#13101C] text-[26px] text-white">
-                {c.glyph}
-              </span>
-              <span className="font-display text-[15px] font-bold opacity-50">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-            </div>
-            <h3 className="display mt-6 text-[1.75rem] leading-[1.02]">{c.title}</h3>
-            <p className="pretty mt-3 text-[15.5px] leading-relaxed opacity-80">{c.body}</p>
-            <ul className="mt-auto space-y-1.5 pt-6">
-              {c.points.map((p) => (
-                <li key={p} className="flex items-center gap-2.5 text-[14px] font-medium">
-                  <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#13101C]" />
-                  {p}
-                </li>
-              ))}
-            </ul>
-          </li>
-        ))}
-      </ul>
+        <ul
+          ref={rail}
+          className="no-bar mt-6 flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-smooth scroll-px-5 px-5 py-3 sm:scroll-px-8 lg:scroll-px-12 sm:px-8 lg:px-12"
+        >
+          {capabilities.map((c, i) => {
+            const Icon = ICONS[c.icon];
+            return (
+              <li
+                key={c.title}
+                className="flex w-[82vw] max-w-[380px] shrink-0 snap-center flex-col rounded-[2rem] p-6 text-[#13101C] transition-transform duration-300 ease-out sm:snap-start [@media(hover:hover)]:hover:-translate-y-1.5"
+                style={{ background: CARD[i % CARD.length] }}
+              >
+                <div className="flex items-start justify-between">
+                  <span className="block h-[60px] w-[60px]" aria-hidden="true">
+                    <span className="cap" style={{ '--face': '#1F1838', '--side': '#0B0718' } as CSSProperties}>
+                      <span className="cap-face flex items-center justify-center text-white">
+                        <Icon className="h-6 w-6" />
+                      </span>
+                    </span>
+                  </span>
+                  <span className="font-display text-[15px] font-bold opacity-50">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                </div>
+                <h3 className="display mt-6 text-[1.75rem] leading-[1.02]">{c.title}</h3>
+                <p className="pretty mt-3 text-[15.5px] leading-relaxed opacity-80">{c.body}</p>
+                <ul className="mt-auto space-y-1.5 pt-6">
+                  {c.points.map((p) => (
+                    <li key={p} className="flex items-center gap-2.5 text-[14px] font-medium">
+                      <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#13101C]" />
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            );
+          })}
+        </ul>
       </Rise>
 
       {/* The toolkit, one group at a time */}
@@ -138,10 +168,19 @@ export function Skills() {
                     shown: { opacity: 1, scale: 1, y: 0 },
                   }}
                   transition={{ type: 'spring', stiffness: 380, damping: 20 }}
-                  className="rounded-2xl px-4 py-3 text-[16px] font-semibold text-[#13101C]"
-                  style={{ background: CARD[(i + tab + 1) % CARD.length] }}
+                  className="h-[54px]"
                 >
-                  {item}
+                  <span
+                    className="cap cap-word text-[#13101C]"
+                    style={
+                      {
+                        '--face': CARD[(i + tab + 1) % CARD.length],
+                        '--side': SIDE[(i + tab + 1) % CARD.length],
+                      } as CSSProperties
+                    }
+                  >
+                    <span className="cap-face px-4 text-[16px] font-semibold">{item}</span>
+                  </span>
                 </motion.li>
               ))}
             </motion.ul>

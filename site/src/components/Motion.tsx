@@ -41,7 +41,7 @@ function observeOnce(el: Element, margin: string, cb: Done): () => void {
 }
 
 /** True from the first moment the element is on screen. */
-export function useShown<T extends Element>(margin = '0px 0px -8% 0px', immediate = false) {
+export function useShown<T extends Element>(margin = '0px 0px -4% 0px', immediate = false) {
   const ref = useRef<T>(null);
   const [shown, setShown] = useState(immediate);
 
@@ -76,7 +76,7 @@ export function Mask({
   /** Play on mount rather than on scroll, for anything above the fold. */
   immediate?: boolean;
 }) {
-  const [ref, shown] = useShown<HTMLElement>('0px 0px -8% 0px', immediate);
+  const [ref, shown] = useShown<HTMLElement>('0px 0px -4% 0px', immediate);
   return createElement(
     as,
     { ref, className: `rv-mask ${className ?? ''}`, 'data-shown': shown },
@@ -100,7 +100,7 @@ export function Words({
   className?: string;
   delay?: number;
 }) {
-  const [ref, shown] = useShown<HTMLSpanElement>('0px 0px -10% 0px');
+  const [ref, shown] = useShown<HTMLSpanElement>('0px 0px -4% 0px');
   return (
     <span ref={ref} className={`rv-rise block ${className ?? ''}`} data-shown={shown} style={delay(d)}>
       {text}
@@ -147,6 +147,6 @@ export function Rise({
   className?: string;
   as?: 'div' | 'li';
 }) {
-  const [ref, shown] = useShown<HTMLElement>('0px 0px -8% 0px');
+  const [ref, shown] = useShown<HTMLElement>('0px 0px -4% 0px');
   return createElement(as, { ref, className: `rv-rise ${className ?? ''}`, 'data-shown': shown, style: delay(d) }, children);
 }
