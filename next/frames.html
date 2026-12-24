@@ -1,4 +1,26 @@
-<!doctype html><meta name="robots" content="noindex"><body style="margin:0;background:#888;display:flex;gap:16px"><script>
-const q=new URLSearchParams(location.search),h=q.get('h')||760,p=(q.get('p')||'/next/')+(q.get('at')?'#'+q.get('at'):'');
-(q.get('w')||'360,390,430').split(',').forEach(w=>{const f=document.createElement('iframe');f.src=p;f.width=w;f.height=h;f.style.border=0;document.body.append(f)})
-const by=+q.get('by')||0; if(by) setTimeout(()=>document.querySelectorAll('iframe').forEach(f=>f.contentWindow.scrollBy(0,by)),1500)</script>
+<!doctype html><meta name="robots" content="noindex"><body style="margin:0;background:#888;display:flex;gap:12px;font:12px monospace"><script>
+// ?s=section:extraScroll,section:extraScroll&w=390&h=844&do=touch|tidy|play
+const q=new URLSearchParams(location.search),h=q.get('h')||844,w=q.get('w')||390,p=q.get('p')||'/next/';
+const wait=(ms)=>new Promise(r=>setTimeout(r,ms));
+const frames=(q.get('s')||'top:0').split(',').map(s=>{const [at,by]=s.split(':');const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');
+f.src=p+(at&&at!=='top'?'#'+at:'');f.width=w;f.height=h;f.style.border=0;f.onload=async()=>{f.contentDocument.documentElement.style.scrollbarWidth='none';await wait(1400);f.contentWindow.scrollBy(0,+by||0)};document.body.append(f);return f});
+const log=(t)=>{let o=document.getElementById('o');if(!o){o=document.createElement('pre');o.id='o';o.style.cssText='background:#fff;padding:8px;max-width:420px;white-space:pre-wrap';document.body.append(o)}o.textContent+=t+'\n'};
+async function swipe(win,el,pts,gap){const D=win.document,r=el.getBoundingClientRect();let x=r.left+r.width/2,y=r.top+r.height/2;const mk=(x,y)=>new win.Touch({identifier:7,target:el,clientX:x,clientY:y});
+ const ev=(t,x,y)=>{const e=new win.TouchEvent(t,{bubbles:true,cancelable:true,changedTouches:[mk(x,y)],touches:t==='touchend'?[]:[mk(x,y)]});el.dispatchEvent(e);return e.defaultPrevented};
+ ev('touchstart',x,y);await wait(gap.first);let prevented=[];for(const [dx,dy] of pts){x+=dx;y+=dy;prevented.push(ev('touchmove',x,y));await wait(gap.each)}const end=ev('touchend',x,y);return {prevented,end}}
+const pos=(el)=>{const r=el.getBoundingClientRect();return [Math.round(r.left+r.width/2),Math.round(r.top+r.height/2)]};
+async function main(){const f=frames[0];await wait(6500);const win=f.contentWindow,D=win.document,t=(id)=>D.querySelector(`[data-project="${id}"]`);const mode=q.get('do');
+ const btn=(s)=>[...D.querySelectorAll('button')].find(b=>b.textContent.includes(s));
+ if(mode==='touch'){
+  let e=t('beityy'),a=pos(e);let r=await swipe(win,e,[[0,-14],[0,-20],[0,-20]],{first:16,each:16});log('quick vertical swipe on a mark: page may scroll='+(!r.prevented.some(Boolean))+' path '+win.location.pathname);
+  await wait(300);r=await swipe(win,e,[[0,-14],[0,-20],[0,-30],[0,-30],[0,-30],[0,-30]],{first:160,each:16});log('rest then pull up: grabbed='+r.prevented.every(Boolean)+' '+a+' -> '+pos(e));let top=9999;for(let i=0;i<30;i++){await wait(33);top=Math.min(top,pos(e)[1])}log('flew up to y='+top);
+  await wait(500);r=await swipe(win,t('flow'),[[0,14],[10,-20],[20,-20]],{first:16,each:16});log('playing, quick swipe: grabbed='+r.prevented.every(Boolean));
+  await wait(2500);const all=[...D.querySelectorAll('[data-toy]')],b=D.querySelector('.tray-well').getBoundingClientRect();log('all inside the tray='+all.every(n=>{const [x,y]=pos(n);return x>b.left&&x<b.right&&y>b.top&&y<b.bottom}));
+  r=await swipe(win,t('splittyy'),[],{first:60,each:16});await wait(900);log('tap opens: '+win.location.pathname+' click suppressed='+r.end);
+ }
+ if(mode==='tidy'){btn('Line them up').click();await wait(1500);log('tidy');}
+ if(mode==='shake'){let last=performance.now(),n=0,slow=0;const tick=(now)=>{const d=now-last;last=now;n++;if(d>25)slow++;if(n<240)win.requestAnimationFrame(tick);else log('frames 240, over 25ms: '+slow)};btn('Shake').click();win.requestAnimationFrame(tick)}
+ if(mode==='play'){btn('Play:').click();}
+}
+if(q.get('do'))main();
+</script>
