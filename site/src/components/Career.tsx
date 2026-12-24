@@ -222,7 +222,7 @@ function RoleCard({ role, index, onRead }: { role: Role; index: number; onRead: 
           <span className="flex flex-wrap items-center gap-2">
             <span className="chip">{role.period}</span>
             {role.current && <span className="chip bg-accent text-bg">Now</span>}
-            <span className="ml-auto font-mono text-[12px] text-fg/50">
+            <span className="ml-auto font-mono text-[12px] text-fg/70">
               {String(index + 1).padStart(2, '0')} / {String(experience.length).padStart(2, '0')}
             </span>
           </span>

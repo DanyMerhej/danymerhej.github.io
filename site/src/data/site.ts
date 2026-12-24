@@ -1031,7 +1031,7 @@ export const worlds = {
   studio: { bg: '#EFEDF5', fg: '#15121F', accent: '#5B3DF5' },
   lilac: { bg: '#E4DCFF', fg: '#1B1433', accent: '#5B3DF5' },
   ink: { bg: '#15121D', fg: '#FBF4EA', accent: '#FFB020' },
-  cream: { bg: '#FFF4E4', fg: '#1E1730', accent: '#E8562A' },
+  cream: { bg: '#FFF4E4', fg: '#1E1730', accent: '#B0370B' },
   mint: { bg: '#CFF3E0', fg: '#0D2A1E', accent: '#13795B' },
   midnight: { bg: '#0D1430', fg: '#EAF1FF', accent: '#FFC861' },
   sky: { bg: '#DCE8FF', fg: '#0D1A3A', accent: '#2F5BD3' },
