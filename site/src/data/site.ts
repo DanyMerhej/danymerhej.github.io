@@ -712,6 +712,15 @@ export const projects: Project[] = [
     highlights: [],
     stack: [],
     links: [],
+    shots: {
+      mobile: '/shots/mss-mobile.webp',
+      desktop: '/shots/mss-desktop.webp',
+      more: [
+        { src: '/shots/mss-list.webp', alt: 'A collection in My Selling Store, with its filters' },
+        { src: '/shots/mss-item.webp', alt: 'One item in My Selling Store' },
+      ],
+      note: 'From the demo shop, with sample items.',
+    },
   },
 ];
 
