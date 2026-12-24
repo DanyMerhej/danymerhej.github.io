@@ -2,8 +2,8 @@
 // ?s=section:extraScroll,section:extraScroll&w=390&h=844&do=touch|tidy|play
 const q=new URLSearchParams(location.search),h=q.get('h')||844,w=q.get('w')||390,p=q.get('p')||'/next/';
 const wait=(ms)=>new Promise(r=>setTimeout(r,ms));
-let frames=[];const open_=()=>{frames=(q.get('s')||'top:0').split(',').map(s=>{const [at,by]=s.split(':');const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');
-f.src=p+(at&&at!=='top'?'#'+at:'');f.width=w;f.height=h;f.style.border=0;f.onload=async()=>{f.contentDocument.documentElement.style.scrollbarWidth='none';await wait(1400);f.contentWindow.scrollBy(0,+by||0)};document.body.append(f);return f});if(q.get('do'))main()};
+const host=document.createElement('div');document.body.append(host);const root=host.attachShadow({mode:'closed'});root.innerHTML='<style>:host{display:flex;gap:12px}</style>';let frames=[];const open_=()=>{frames=(q.get('s')||'top:0').split(',').map(s=>{const [at,by]=s.split(':');const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');
+f.src=p+(at&&at!=='top'?'#'+at:'');f.width=w;f.height=h;f.style.border=0;f.onload=async()=>{f.contentDocument.documentElement.style.scrollbarWidth='none';await wait(1400);f.contentWindow.scrollBy(0,+by||0)};root.append(f);return f});if(q.get('do'))main()};
 const log=(t)=>{let o=document.getElementById('o');if(!o){o=document.createElement('pre');o.id='o';o.style.cssText='background:#fff;padding:8px;max-width:420px;white-space:pre-wrap';document.body.append(o)}o.textContent+=t+'\n'};
 async function swipe(win,el,pts,gap){const D=win.document,r=el.getBoundingClientRect();let x=r.left+r.width/2,y=r.top+r.height/2;const mk=(x,y)=>new win.Touch({identifier:7,target:el,clientX:x,clientY:y});
  const ev=(t,x,y)=>{const e=new win.TouchEvent(t,{bubbles:true,cancelable:true,changedTouches:[mk(x,y)],touches:t==='touchend'?[]:[mk(x,y)]});el.dispatchEvent(e);return e.defaultPrevented};
@@ -22,7 +22,7 @@ async function main(){const f=frames[0];await wait(6500);const win=f.contentWind
  if(mode==='shake'){let last=performance.now(),n=0,slow=0;const tick=(now)=>{const d=now-last;last=now;n++;if(d>25)slow++;if(n<240)win.requestAnimationFrame(tick);else log('frames 240, over 25ms: '+slow)};btn('Shake').click();win.requestAnimationFrame(tick)}
  if(mode==='play'){btn('Play:').click();}
 }
-const clicks=(q.get('click')||'').split('|').filter(Boolean);
+document.body.tabIndex=0;const clicks=(q.get('click')||'').split('|').filter(Boolean);
 addEventListener('keydown',(e)=>{if(e.key==='Enter'&&!frames.length)return open_();
  const all=(fn)=>frames.forEach((f)=>fn(f.contentWindow,f.contentDocument));
  if(e.key==='s')all((w)=>w.scrollBy(0,+q.get('step')||740));if(e.key==='u')all((w)=>w.scrollBy(0,-(+q.get('step')||740)));
@@ -31,5 +31,5 @@ addEventListener('keydown',(e)=>{if(e.key==='Enter'&&!frames.length)return open_
  if(e.key==='o')all((w,d)=>log('overflow '+(d.documentElement.scrollWidth-w.innerWidth)+' height '+d.documentElement.scrollHeight+' '+w.location.pathname+w.location.hash));
 });
 const errs=[];const hook=setInterval(()=>frames.forEach(f=>{const w=f.contentWindow;if(w&&!w.__h&&w.location.href!=='about:blank'){w.__h=1;w.addEventListener('error',e=>errs.push(e.message||('load '+(e.target.src||e.target.href))),true);const ce=w.console.error;w.console.error=(...a)=>{errs.push(a.join(' ').slice(0,200));ce.apply(w.console,a)}}}),50);
-document.body.append('press Enter');
+document.title='ready';if(q.get('go')!=='0')open_();
 </script>
