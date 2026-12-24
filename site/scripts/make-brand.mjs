@@ -34,7 +34,9 @@ if (!SRC) {
  */
 const logos = [
   { file: '7d417e4c-155807.jpg', name: 'salonyy', knock: true },
-  { file: '7743be3b-70a3fef78b0a42deacf7585aa5824bb21_all_16270.png', name: 'splittyy' },
+  // assets/Logo.png from the Splittyy repository: the "High five" app icon on its
+  // own teal squircle, already transparent around the tile.
+  { file: 'splittyy-logo.png', name: 'splittyy' },
   {
     file: '911a1654-158014.png',
     name: 'eventyy',

@@ -25,6 +25,8 @@ const out = resolve(here, '..', 'public', 'shots');
 // The page each shot is taken of, not always the home page. Alpha Supplements and
 // E-Lastick are delivered work with no page to visit: their shots stay as they are.
 const SITES = {
+  // Desktop only: its phone pictures are the app's own screens, from splittyy.com
+  // (public/site in its repository), so put splittyy-mobile.webp back after a run.
   splittyy: 'https://splittyy.com',
   eventyy: 'https://eventyy.com',
   // The home page is the client booking app; the product is what a salon owner signs up for.
