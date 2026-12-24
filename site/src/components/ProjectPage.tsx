@@ -224,7 +224,7 @@ export function ProjectPage({
       )}
       {project.shots?.more && (
         <div className="pb-10 md:pb-16">
-          <div className="no-bar flex snap-x snap-mandatory gap-6 overflow-x-auto px-[14vw] pb-16 md:justify-center md:gap-14 md:px-0">
+          <div className="no-bar flex snap-x snap-mandatory gap-6 overflow-x-auto px-[14vw] pb-36 md:justify-center md:gap-14 md:px-0">
             {project.shots.more.map((s, n) => (
               <Rise key={s.src} delay={n * 0.08} className="shrink-0 snap-center">
                 <Phone glow={project.hues[0]} status={s.src}>
@@ -233,7 +233,7 @@ export function ProjectPage({
               </Rise>
             ))}
           </div>
-          {project.shots.note && <p className="gutter -mt-4 text-center text-[14px] opacity-70">{project.shots.note}</p>}
+          {project.shots.note && <p className="gutter relative -mt-24 text-center text-[14px] opacity-70">{project.shots.note}</p>}
         </div>
       )}
 
