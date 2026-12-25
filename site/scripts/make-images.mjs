@@ -29,7 +29,7 @@ const KEYS = [
   { at: [0, 0], span: [2, 2], cap: '#0E1A33', side: '#060C1A', ink: '#EEF4FF', face: 'beityy', down: true },
   { at: [2, 0], cap: '#37D1E6', side: '#148294', ink: '#06262F', face: 'splittyy' },
   { at: [3, 0], cap: '#F3A9E2', side: '#B4629F', ink: '#3A0D36', face: 'calendar-heart' },
-  { at: [2, 1], cap: '#FFB45E', side: '#BF7420', ink: '#3A1606', face: 'scissors' },
+  { at: [2, 1], cap: '#5D1746', side: '#2B0920', ink: '#FFD3DB', face: 'salonyy' },
   { at: [3, 1], cap: '#F0673A', side: '#A83A16', ink: '#2A0A02', face: 'car-front' },
   { at: [0, 2], cap: '#FFD35C', side: '#BE901C', ink: '#2A1500', face: 'rocket' },
   { at: [1, 2], cap: '#4C6BFF', side: '#2138A8', ink: '#FFFFFF', face: 'shopping-bag' },
@@ -88,6 +88,8 @@ function keypad({ x, y, scale, theta = -22, k = 0.72 }) {
       out += `<g transform="translate(${cx} ${cy}) scale(${(w * 0.62) / 64}) translate(-32 -32)" ${stroke} stroke-width="6"><circle cx="32" cy="35" r="15" fill="#72E4F7" fill-opacity=".4" stroke="none"/><path d="M8 27 32 9l24 18"/><path d="M15 38v9a8 8 0 0 0 8 8h18a8 8 0 0 0 8-8v-9"/><circle cx="32" cy="35" r="5" fill="#72E4F7" stroke="none"/></g>`;
     } else if (key.face === 'splittyy') {
       out += `<g transform="translate(${cx} ${cy}) scale(${54 / 844}) translate(-512 -518)" ${stroke} stroke-width="126"><path d="M168 350 340 588 512 350M340 588V776"/><circle cx="340" cy="284" r="87" fill="${key.ink}" stroke="none"/><g stroke="#fff"><path d="M512 350 684 588 856 350M684 588V776"/><circle cx="684" cy="284" r="87" fill="#fff" stroke="none"/></g><path d="M512 458 460.9 386.9A63 63 0 1 1 563.1 386.9Z" fill="#FF6B6B" stroke="none"/></g>`;
+    } else if (key.face === 'salonyy') {
+      out += `<clipPath id="nail"><path d="M116 216a140 140 0 0 1 280 0v140a80 80 0 0 1-80 80H196a80 80 0 0 1-80-80Z"/></clipPath><g transform="translate(${cx} ${cy}) scale(${50 / 360}) translate(-256 -256)"><g clip-path="url(#nail)"><path d="M116 76h280v360H116Z" fill="${key.ink}"/><path d="M440 236C380 132 176 128 180 214C184 284 328 238 332 310C336 392 160 398 72 284V470H440Z" fill="#F2416B"/><path d="M440 236C380 132 176 128 180 214C184 284 328 238 332 310C336 392 160 398 72 284" fill="none" stroke="${key.cap}" stroke-width="28"/></g></g>`;
     } else if (key.face === 'IRIS') {
       out += `<text x="${cx}" y="${cy + 15}" text-anchor="middle" font-family="Bric Bold" font-size="44" letter-spacing="-1" fill="${key.ink}">IRIS</text>`;
     } else {

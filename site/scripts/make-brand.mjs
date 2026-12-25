@@ -33,7 +33,8 @@ if (!SRC) {
  * reverse   recolour dark line art to ivory, for a mark drawn for a light page
  */
 const logos = [
-  { file: '7d417e4c-155807.jpg', name: 'salonyy', knock: true },
+  // public/logo.svg from the Salonyy repository: the app icon, on its own plum tile.
+  { file: 'salonyy-logo.svg', name: 'salonyy' },
   // assets/Logo.png from the Splittyy repository: the "High five" app icon on its
   // own teal squircle, already transparent around the tile.
   { file: 'splittyy-logo.png', name: 'splittyy' },

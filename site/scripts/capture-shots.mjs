@@ -29,7 +29,9 @@ const SITES = {
   // (public/site in its repository), so put splittyy-mobile.webp back after a run.
   splittyy: 'https://splittyy.com',
   eventyy: 'https://eventyy.com',
-  // The home page is the client booking app; the product is what a salon owner signs up for.
+  // Desktop only, like Splittyy: the phone pictures are the app's own store screens, with a
+  // made-up salon, so put them back after a run. The home page lists real salons; the product
+  // is what a salon owner signs up for.
   salonyy: 'https://salonyy.site/business',
   rentyy: 'https://rentyy.net',
   // The demo house, which opens by itself; the front page is the marketing site.

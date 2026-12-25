@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, CalendarHeart, CarFront, Rocket, Scissors, ShoppingBag } from 'lucide-react';
+import { ArrowDown, ArrowRight, CalendarHeart, CarFront, Rocket, ShoppingBag } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { CSSProperties, MouseEvent, Ref } from 'react';
 import type { HeroKey } from '../data/site';
@@ -7,7 +7,6 @@ import { WhatsAppIcon } from './Icons';
 
 const ICONS: Record<string, LucideIcon> = {
   eventyy: CalendarHeart,
-  salonyy: Scissors,
   rentyy: CarFront,
   stackup: Rocket,
   stores: ShoppingBag,
@@ -38,9 +37,26 @@ function SplittyyMark() {
   );
 }
 
+/** Salonyy's mark: a salon mirror with an S running through it. */
+function SalonyyMark() {
+  return (
+    <svg viewBox="62 62 388 388" fill="none">
+      <clipPath id="mirror">
+        <path d="M116 216a140 140 0 0 1 280 0v140a80 80 0 0 1-80 80H196a80 80 0 0 1-80-80Z" />
+      </clipPath>
+      <g clipPath="url(#mirror)">
+        <path d="M116 76h280v360H116Z" fill="currentColor" />
+        <path d="M440 236C380 132 176 128 180 214C184 284 328 238 332 310C336 392 160 398 72 284V470H440Z" fill="#F2416B" />
+        <path d="M440 236C380 132 176 128 180 214C184 284 328 238 332 310C336 392 160 398 72 284" stroke="var(--cap)" strokeWidth="28" />
+      </g>
+    </svg>
+  );
+}
+
 function KeyFace({ k }: { k: HeroKey }) {
   if (k.id === 'beityy') return <BeityyMark />;
   if (k.id === 'splittyy') return <SplittyyMark />;
+  if (k.id === 'salonyy') return <SalonyyMark />;
   const Icon = ICONS[k.id];
   return Icon ? <Icon strokeWidth={2} /> : <span className="display">{k.name}</span>;
 }
