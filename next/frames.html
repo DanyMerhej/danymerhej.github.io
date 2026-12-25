@@ -11,6 +11,19 @@ async function swipe(win,el,pts,gap){const D=win.document,r=el.getBoundingClient
 const pos=(el)=>{const r=el.getBoundingClientRect();return [Math.round(r.left+r.width/2),Math.round(r.top+r.height/2)]};
 async function main(){const f=frames[0];await wait(6500);const win=f.contentWindow,D=win.document,t=(id)=>D.querySelector(`[data-project="${id}"]`);const mode=q.get('do');
  const btn=(s)=>[...D.querySelectorAll('button')].find(b=>b.textContent.includes(s));
+ if(mode==='salon'){
+  const root_=()=>[...D.querySelectorAll('article')].find(x=>x.getAttribute('aria-label')==='Salonyy')||D;
+  const b=(t)=>[...root_().querySelectorAll('button')].find(x=>x.textContent.includes(t)||(x.getAttribute('aria-label')||'').includes(t));
+  const hit=async(t)=>{const x=b(t);if(!x){log('MISSING '+t);return}x.click();await wait(700)};
+  const say=()=>{const st=root_().querySelector('[role=status]');const p=st.previousElementSibling.textContent;return p+' | '+st.textContent+' | '+[...root_().querySelectorAll('ul li')].filter(l=>l.querySelector('.truncate')).map(l=>l.textContent).join(' / ')};
+  await hit('Play: take');log('start: '+say());
+  await hit('New');log('inert behind sheet='+!!root_().querySelector('[inert]'));await hit('Mila');await hit('Back');log('back shows '+!!b('Mila'));await hit('Mila');await hit('Lash lift');await hit('12:30');log(say());
+  await hit('New');log('who left: '+['Zoe','Mila','Chloe'].filter(n=>b(n)&&b(n).textContent.length<16));await hit('Zoe');await hit('Gel polish');log('Ava free: '+[...root_().querySelectorAll('.grid-cols-3 button')].map(x=>x.textContent));await hit('5:00');log(say());
+  await hit('Finish the visit');await hit('Take payment, $60');await hit('Close');log('closed, nothing taken: '+say());await hit('Take payment, $60');await hit('A package of 5');if(q.get('stop')==='pay')return;await hit('Cash');log(say());
+  await hit('come');log(say());await hit('Confirm Ella');log(say());
+  for(let i=0;i<4;i++){await hit('is here');await hit('Finish the visit');await hit('Take payment');await hit('Card');log(say())}
+  log('end: '+root_().textContent.includes('That’s the day done')+' '+say());if(q.get('stop')==='end')return;await hit('Open again');log('again: '+say());
+ }
  if(mode==='touch'){
   let e=t('beityy'),a=pos(e);let r=await swipe(win,e,[[0,-14],[0,-20],[0,-20]],{first:16,each:16});log('quick vertical swipe on a mark: page may scroll='+(!r.prevented.some(Boolean))+' path '+win.location.pathname);
   await wait(300);r=await swipe(win,e,[[0,-14],[0,-20],[0,-30],[0,-30],[0,-30],[0,-30]],{first:160,each:16});log('rest then pull up: grabbed='+r.prevented.every(Boolean)+' '+a+' -> '+pos(e));let top=9999;for(let i=0;i<30;i++){await wait(33);top=Math.min(top,pos(e)[1])}log('flew up to y='+top);
