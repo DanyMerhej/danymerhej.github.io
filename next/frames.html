@@ -12,12 +12,12 @@ const pos=(el)=>{const r=el.getBoundingClientRect();return [Math.round(r.left+r.
 async function main(){const f=frames[0];await wait(6500);const win=f.contentWindow,D=win.document,t=(id)=>D.querySelector(`[data-project="${id}"]`);const mode=q.get('do');
  const btn=(s)=>[...D.querySelectorAll('button')].find(b=>b.textContent.includes(s));
  if(mode==='salon'){
-  const root_=()=>[...D.querySelectorAll('article')].find(x=>x.getAttribute('aria-label')==='Salonyy')||D;
+  const root_=()=>D.getElementById('work-salonyy');
   const b=(t)=>[...root_().querySelectorAll('button')].find(x=>x.textContent.includes(t)||(x.getAttribute('aria-label')||'').includes(t));
   const hit=async(t)=>{const x=b(t);if(!x){log('MISSING '+t);return}x.click();await wait(700)};
   const say=()=>{const st=root_().querySelector('[role=status]');const p=st.previousElementSibling.textContent;return p+' | '+st.textContent+' | '+[...root_().querySelectorAll('ul li')].filter(l=>l.querySelector('.truncate')).map(l=>l.textContent).join(' / ')};
   await hit('Play: take');log('start: '+say());
-  await hit('New');log('inert behind sheet='+!!root_().querySelector('[inert]'));await hit('Mila');await hit('Back');log('back shows '+!!b('Mila'));await hit('Mila');await hit('Lash lift');await hit('12:30');log(say());
+  await hit('New');log('inert behind sheet='+!!root_().querySelector('[inert]'));await hit('Mila');root_().querySelector('[aria-label=Back]').click();await wait(400);log('back shows '+!!b('Mila'));await hit('Mila');await hit('Lash lift');await hit('12:30');log(say());
   await hit('New');log('who left: '+['Zoe','Mila','Chloe'].filter(n=>b(n)&&b(n).textContent.length<16));await hit('Zoe');await hit('Gel polish');log('Ava free: '+[...root_().querySelectorAll('.grid-cols-3 button')].map(x=>x.textContent));await hit('5:00');log(say());
   await hit('Finish the visit');await hit('Take payment, $60');await hit('Close');log('closed, nothing taken: '+say());await hit('Take payment, $60');await hit('A package of 5');if(q.get('stop')==='pay')return;await hit('Cash');log(say());
   await hit('come');log(say());await hit('Confirm Ella');log(say());
