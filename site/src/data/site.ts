@@ -362,7 +362,7 @@ export const projects: Project[] = [
       desktop: '/shots/eventyy-desktop.webp?v=2',
       more: [
         { src: '/shots/eventyy-day.webp', alt: 'The day itself in Eventyy: what is happening now, what is next, and one button to say it is done' },
-        { src: '/shots/eventyy-invitation.webp', alt: 'A wedding invitation in Eventyy, with paper flowers around the names and a button to answer' },
+        { src: '/shots/eventyy-invitation.webp?v=2', alt: 'A wedding invitation in Eventyy, with paper flowers around the names and a button to answer' },
         { src: '/shots/eventyy-money.webp', alt: 'The money of an event in Eventyy, in Arabic: what is paid, what is late, and the payments to come' },
       ],
       note: 'The new design, with made-up events, planners and amounts.',
