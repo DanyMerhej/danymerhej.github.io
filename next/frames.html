@@ -36,7 +36,7 @@ async function main(){const f=frames[0];await wait(6500);const win=f.contentWind
   await hit('No signal');log(say());await hit('Here: Bassam Aoun');log(say());await hit('Undo');log(say());await hit('Here: Bassam Aoun');
   await hit(q.get('l')==='fr'?'Français':'العربية');log(say());if(q.get('stop')==='ar')return;await hit('البرنامج');log(say());if(q.get('stop')==='arplan')return;await hit('تم');await hit('Français');log(say());await hit('Fait');await hit('English');
   for(let i=0;i<9&&b('Done');i++){await hit('Done')}log('end: '+say());if(q.get('stop')==='end')return;await hit('Undo');log(say());await hit('Done');await hit('Open again');log('again: '+say());
-  const demo=R().querySelector('[role=status]').parentElement.parentElement;for(const l of ['English','العربية','Français']){await hit(l);const bad=[...demo.querySelectorAll('button,p')].filter(x=>x.scrollWidth>x.clientWidth+1).map(x=>x.textContent);const small=[...demo.querySelectorAll('button')].filter(x=>x.getBoundingClientRect().height<40).length;log(l+' cut: '+bad.join(', ')+' small: '+small)}
+  const demo=R().querySelector('[role=status]').parentElement.parentElement;for(const l of ['English','العربية','Français']){await hit(l);const bad=[...demo.querySelectorAll('button,p')].filter(x=>x.scrollWidth>x.clientWidth+1).map(x=>x.textContent);const small=[...demo.querySelectorAll('button')].filter(x=>x.offsetHeight<44).map(x=>x.textContent+x.offsetHeight);log(l+' cut: '+bad.join(', ')+' small: '+small)}
  }
  if(mode==='touch'){
   let e=t('beityy'),a=pos(e);let r=await swipe(win,e,[[0,-14],[0,-20],[0,-20]],{first:16,each:16});log('quick vertical swipe on a mark: page may scroll='+(!r.prevented.some(Boolean))+' path '+win.location.pathname);
