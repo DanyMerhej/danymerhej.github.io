@@ -215,7 +215,8 @@ export const projects: Project[] = [
     featured: true,
     year: '2026 to now',
     role: 'Architect & engineer',
-    logo: '/brand/beityy.webp',
+    // ?v=2: same name, new icon, so no one is shown a saved copy of the old one.
+    logo: '/brand/beityy.webp?v=2',
     cap: { face: '#0E1A33', side: '#060C1A' },
     kind: 'product',
     category: 'Smart home · iOS · Web',
@@ -792,7 +793,7 @@ export const heroKeys: HeroKey[] = [
     cap: '#0E1A33',
     side: '#060C1A',
     ink: '#EEF4FF',
-    glow: '#5FD6EE',
+    glow: '#8F7CFF',
   },
   {
     id: 'splittyy',

@@ -18,6 +18,7 @@ import {
   ZapOff,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { BeityyFace } from '../BeityyFace';
 import type { LucideIcon } from 'lucide-react';
 
 type LightId = 'living' | 'kitchen' | 'bedroom';
@@ -45,27 +46,15 @@ const ASKS: { say: string; rtl?: boolean; act: 'off' | 'cool' | 'cut' | 'power' 
 
 const glass = 'border border-white/[0.13] bg-white/[0.13]';
 
-/** The orb, Beityy's own face: ice blue into lavender, two eyes that blink. */
+/** The orb, Beityy's own face: a ball at dusk, two lit windows that blink. */
 function Orb({ size, busy = false }: { size: number; busy?: boolean }) {
   return (
     <span
       aria-hidden="true"
-      className={`relative flex shrink-0 items-center justify-center rounded-full ${busy ? 'pulse-soft' : ''}`}
-      style={{
-        width: size,
-        height: size,
-        gap: size * 0.13,
-        background: 'radial-gradient(circle at 34% 26%, #fff 0%, #C9F3FF 24%, #9FC4FF 50%, #B98CF5 82%, #8E6BE8 100%)',
-        boxShadow: `0 0 ${size * 0.5}px rgba(168,150,255,0.5)`,
-      }}
+      className={`relative block shrink-0 rounded-full ${busy ? 'pulse-soft' : ''}`}
+      style={{ width: size, height: size, boxShadow: `0 0 ${size * 0.5}px rgba(168,150,255,0.5)` }}
     >
-      {[0, 1].map((i) => (
-        <span
-          key={i}
-          className="orb-eye rounded-full bg-[#0B1022]"
-          style={{ width: size * 0.09, height: size * 0.2, transform: busy ? 'scaleY(0.4)' : undefined }}
-        />
-      ))}
+      <BeityyFace className={busy ? 'is-busy' : ''} />
     </span>
   );
 }

@@ -3,6 +3,7 @@ import type { LucideIcon } from 'lucide-react';
 import type { CSSProperties, MouseEvent, Ref } from 'react';
 import type { HeroKey } from '../data/site';
 import { heroKeys, profile, projects } from '../data/site';
+import { BeityyFace } from './BeityyFace';
 import { WhatsAppIcon } from './Icons';
 
 const ICONS: Record<string, LucideIcon> = {
@@ -10,18 +11,6 @@ const ICONS: Record<string, LucideIcon> = {
   stackup: Rocket,
   stores: ShoppingBag,
 };
-
-/** Beityy's mark: the roof, the house and the light that is always on. */
-function BeityyMark() {
-  return (
-    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round">
-      <circle className="pad-lamp" cx="32" cy="35" r="15" fill="#72E4F7" stroke="none" />
-      <path d="M8 27 32 9l24 18" />
-      <path d="M15 38v9a8 8 0 0 0 8 8h18a8 8 0 0 0 8-8v-9" />
-      <circle cx="32" cy="35" r="5" fill="#72E4F7" stroke="none" />
-    </svg>
-  );
-}
 
 /** Splittyy's mark: two people, two Ys, one high five. */
 function SplittyyMark() {
@@ -74,7 +63,7 @@ function SalonyyMark() {
 }
 
 function KeyFace({ k }: { k: HeroKey }) {
-  if (k.id === 'beityy') return <BeityyMark />;
+  if (k.id === 'beityy') return <BeityyFace />;
   if (k.id === 'splittyy') return <SplittyyMark />;
   if (k.id === 'eventyy') return <EventyyMark />;
   if (k.id === 'salonyy') return <SalonyyMark />;

@@ -809,16 +809,27 @@ html[data-vt='back']::view-transition-new(root) {
       calc(var(--u) * -12.56 * var(--e)) calc(var(--u) * 31.09 * var(--e)) 0 color-mix(in srgb, var(--side), #000 22%),
       calc(var(--u) * -13.53 * var(--e)) calc(var(--u) * 33.48 * var(--e)) 0 color-mix(in srgb, var(--side), #000 24%);
 }
-.pad-slot:first-child .pad-key > svg {
+.beityy-face,
+.beityy-face > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.beityy-face .orb-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.beityy-face.is-busy .orb-eye {
+  animation: none;
+  transform: scaleY(0.4);
+}
+.pad-key > .beityy-face {
   width: calc(var(--u) * 122);
   height: calc(var(--u) * 122);
 }
-.pad-lamp {
-  opacity: 0.12;
-  transition: opacity 0.3s ease-out;
-}
-.pad-slot[data-on] .pad-lamp {
-  opacity: 0.34;
+/* Awake only in the demo: a blink that never ends would keep the first screen busy. */
+.pad-key .orb-eye {
+  animation: none;
 }
 @media (hover: hover) {
   .pad-key:hover {

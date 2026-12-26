@@ -78,14 +78,16 @@ function keypad({ x, y, scale, theta = -22, k = 0.72 }) {
     const [w, h] = (key.span ?? [1, 1]).map((n) => n * U - GAP);
     const height = key.down ? 9 : 26;
     const [sides, tx, ty] = prism(key.at[0] * U, key.at[1] * U, w, h, 20, height, key.side, -height);
-    if (key.down) out += `<g filter="url(#glow)">${rect(tx - 5, ty + 3, w + 8, h + 8, 24, '#72E4F7')}</g>`;
+    if (key.down) out += `<g filter="url(#glow)">${rect(tx - 5, ty + 3, w + 8, h + 8, 24, '#8F7CFF')}</g>`;
     out += sides + rect(tx, ty, w, h, 20, key.cap) + rect(tx + 9, ty + 7, w - 18, h - 18, 14, 'url(#dish)');
     out += rect(tx + 1.2, ty + 1.2, w - 2.4, h - 2.4, 18.8, 'none', `stroke="#fff" stroke-opacity="${key.down ? 0.22 : 0.55}" stroke-width="2"`);
     const cx = tx + w / 2;
     const cy = ty + h / 2 - 2;
     const stroke = `fill="none" stroke="${key.ink}" stroke-linecap="round" stroke-linejoin="round"`;
     if (key.face === 'beityy') {
-      out += `<g transform="translate(${cx} ${cy}) scale(${(w * 0.62) / 64}) translate(-32 -32)" ${stroke} stroke-width="6"><circle cx="32" cy="35" r="15" fill="#72E4F7" fill-opacity=".4" stroke="none"/><path d="M8 27 32 9l24 18"/><path d="M15 38v9a8 8 0 0 0 8 8h18a8 8 0 0 0 8-8v-9"/><circle cx="32" cy="35" r="5" fill="#72E4F7" stroke="none"/></g>`;
+      const size = w * 0.66;
+      const face = readFileSync(resolve(siteDir, 'src/data/beityy-face.ts'), 'utf8').match(/`([\s\S]*)`/)[1];
+      out += face.replace('<svg ', `<svg x="${cx - size / 2}" y="${cy - size / 2}" width="${size}" height="${size}" `);
     } else if (key.face === 'splittyy') {
       out += `<g transform="translate(${cx} ${cy}) scale(${54 / 844}) translate(-512 -518)" ${stroke} stroke-width="126"><path d="M168 350 340 588 512 350M340 588V776"/><circle cx="340" cy="284" r="87" fill="${key.ink}" stroke="none"/><g stroke="#fff"><path d="M512 350 684 588 856 350M684 588V776"/><circle cx="684" cy="284" r="87" fill="#fff" stroke="none"/></g><path d="M512 458 460.9 386.9A63 63 0 1 1 563.1 386.9Z" fill="#FF6B6B" stroke="none"/></g>`;
     } else if (key.face === 'eventyy') {
