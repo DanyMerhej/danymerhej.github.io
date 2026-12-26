@@ -28,6 +28,8 @@ const SITES = {
   // Desktop only: its phone pictures are the app's own screens, from splittyy.com
   // (public/site in its repository), so put splittyy-mobile.webp back after a run.
   splittyy: 'https://splittyy.com',
+  // Not to be taken again as it is: the first page lists real planners. The pictures in use
+  // are the app's own, with made-up events, so put all five back after a run.
   eventyy: 'https://eventyy.com',
   // Desktop only, like Splittyy: the phone pictures are the app's own store screens, with a
   // made-up salon, so put them back after a run. The home page lists real salons; the product

@@ -38,11 +38,8 @@ const logos = [
   // assets/Logo.png from the Splittyy repository: the "High five" app icon on its
   // own teal squircle, already transparent around the tile.
   { file: 'splittyy-logo.png', name: 'splittyy' },
-  {
-    file: '911a1654-158014.png',
-    name: 'eventyy',
-    extract: { left: 128, top: 128, width: 772, height: 772 },
-  },
+  // public/favicon.svg from the Eventyy repository: the round table, on its own indigo tile.
+  { file: 'eventyy-logo.svg', name: 'eventyy' },
   { file: '1f84187e-146062.png', name: 'stackup', knock: true },
   { file: 'ed846eef-70a3fef78b0a42deacf7585aa5824bb21_all_4129.png', name: 'alpha', knock: true },
   { file: 'e6948f29-70a3fef78b0a42deacf7585aa5824bb21_all_16844.png', name: 'hotw', knock: true },
