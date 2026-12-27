@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, CarFront, Rocket, ShoppingBag } from 'lucide-react';
+import { ArrowDown, ArrowRight, CarFront, ShoppingBag } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { CSSProperties, MouseEvent, Ref } from 'react';
 import type { HeroKey } from '../data/site';
@@ -8,7 +8,6 @@ import { WhatsAppIcon } from './Icons';
 
 const ICONS: Record<string, LucideIcon> = {
   rentyy: CarFront,
-  stackup: Rocket,
   stores: ShoppingBag,
 };
 
@@ -62,11 +61,25 @@ function SalonyyMark() {
   );
 }
 
+/** StackUp's mark: stacks of coins that rise like a skyline. */
+function StackUpMark() {
+  return (
+    <svg viewBox="0 0 48 48" fill="currentColor">
+      {[2, 4, 6].map((coins, x) =>
+        Array.from({ length: coins }, (_, y) => (
+          <rect key={`${x}${y}`} x={2 + x * 15.5} y={39 - y * 7} width="13" height="5.6" rx="2.8" fill={x === 2 && y === 5 ? '#FFF' : undefined} />
+        )),
+      )}
+    </svg>
+  );
+}
+
 function KeyFace({ k }: { k: HeroKey }) {
   if (k.id === 'beityy') return <BeityyFace />;
   if (k.id === 'splittyy') return <SplittyyMark />;
   if (k.id === 'eventyy') return <EventyyMark />;
   if (k.id === 'salonyy') return <SalonyyMark />;
+  if (k.id === 'stackup') return <StackUpMark />;
   const Icon = ICONS[k.id];
   return Icon ? <Icon strokeWidth={2} /> : <span className="display">{k.name}</span>;
 }

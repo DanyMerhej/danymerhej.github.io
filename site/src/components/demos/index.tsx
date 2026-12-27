@@ -7,7 +7,7 @@ import { SplitDemo } from './SplitDemo';
 import { StackDemo } from './StackDemo';
 
 /** One playable toy per product, each a few seconds of what the real thing does. */
-export function Demo({ id, active = true }: { id: DemoId; active?: boolean }) {
+export function Demo({ id }: { id: DemoId }) {
   switch (id) {
     case 'split':
       return <SplitDemo />;
@@ -20,6 +20,6 @@ export function Demo({ id, active = true }: { id: DemoId; active?: boolean }) {
     case 'home':
       return <HomeDemo />;
     case 'stack':
-      return <StackDemo active={active} />;
+      return <StackDemo />;
   }
 }

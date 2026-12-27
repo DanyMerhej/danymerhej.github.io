@@ -31,7 +31,7 @@ const KEYS = [
   { at: [3, 0], cap: '#3B36A3', side: '#1A1756', ink: '#FFFFFF', face: 'eventyy' },
   { at: [2, 1], cap: '#5D1746', side: '#2B0920', ink: '#FFD3DB', face: 'salonyy' },
   { at: [3, 1], cap: '#F0673A', side: '#A83A16', ink: '#2A0A02', face: 'car-front' },
-  { at: [0, 2], cap: '#FFD35C', side: '#BE901C', ink: '#2A1500', face: 'rocket' },
+  { at: [0, 2], cap: '#FFD35C', side: '#BE901C', ink: '#2A1500', face: 'stackup' },
   { at: [1, 2], cap: '#4C6BFF', side: '#2138A8', ink: '#FFFFFF', face: 'shopping-bag' },
   { at: [2, 2], span: [2, 1], cap: '#8FE6C4', side: '#4A9C7C', ink: '#0B2C1F', face: 'IRIS' },
 ];
@@ -98,6 +98,13 @@ function keypad({ x, y, scale, theta = -22, k = 0.72 }) {
       }
     } else if (key.face === 'salonyy') {
       out += `<clipPath id="nail"><path d="M116 216a140 140 0 0 1 280 0v140a80 80 0 0 1-80 80H196a80 80 0 0 1-80-80Z"/></clipPath><g transform="translate(${cx} ${cy}) scale(${50 / 360}) translate(-256 -256)"><g clip-path="url(#nail)"><path d="M116 76h280v360H116Z" fill="${key.ink}"/><path d="M440 236C380 132 176 128 180 214C184 284 328 238 332 310C336 392 160 398 72 284V470H440Z" fill="#F2416B"/><path d="M440 236C380 132 176 128 180 214C184 284 328 238 332 310C336 392 160 398 72 284" fill="none" stroke="${key.cap}" stroke-width="28"/></g></g>`;
+    } else if (key.face === 'stackup') {
+      [2, 4, 6].forEach((coins, x) => {
+        for (let y = 0; y < coins; y++) {
+          const top = x === 2 && y === 5;
+          out += `<rect x="${cx - 24 + 2 + x * 15.5}" y="${cy - 24 + 39 - y * 7}" width="13" height="5.6" rx="2.8" fill="${top ? '#fff' : key.ink}"/>`;
+        }
+      });
     } else if (key.face === 'IRIS') {
       out += `<text x="${cx}" y="${cy + 15}" text-anchor="middle" font-family="Bric Bold" font-size="44" letter-spacing="-1" fill="${key.ink}">IRIS</text>`;
     } else {

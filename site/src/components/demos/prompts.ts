@@ -6,5 +6,5 @@ export const demoPrompt: Record<DemoId, string> = {
   salon: 'Take a client from door to till',
   rent: 'Mark the car, then return it',
   home: 'Run the house',
-  stack: 'Tap to build an empire',
+  stack: 'Cook a burger, grow the money',
 };

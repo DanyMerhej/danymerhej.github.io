@@ -199,7 +199,7 @@ export function ProjectPage({
       {/* Screens */}
       {(project.shots || project.demo) && (
         <div className="gutter grid grid-cols-1 items-center gap-12 py-10 md:grid-cols-12 md:py-16">
-          <Rise className="flex justify-center md:col-span-4">
+          <Rise className={`flex justify-center ${desktop ? 'md:col-span-4' : 'md:col-span-12'}`}>
             {project.demo ? (
               <FlipPhone project={project} />
             ) : project.shots?.mobile ? (

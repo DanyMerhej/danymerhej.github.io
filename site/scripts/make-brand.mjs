@@ -40,7 +40,8 @@ const logos = [
   { file: 'splittyy-logo.png', name: 'splittyy' },
   // public/favicon.svg from the Eventyy repository: the round table, on its own indigo tile.
   { file: 'eventyy-logo.svg', name: 'eventyy' },
-  { file: '1f84187e-146062.png', name: 'stackup', knock: true },
+  // The game's own icon, with the corners rounded off to match the other icons.
+  { file: 'stackup-icon.png', name: 'stackup' },
   { file: 'ed846eef-70a3fef78b0a42deacf7585aa5824bb21_all_4129.png', name: 'alpha', knock: true },
   { file: 'e6948f29-70a3fef78b0a42deacf7585aa5824bb21_all_16844.png', name: 'hotw', knock: true },
   { file: '597ea0b3-70a3fef78b0a42deacf7585aa5824bb21_all_11892.png', name: 'ishrakati' },

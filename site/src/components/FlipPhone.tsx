@@ -72,7 +72,7 @@ export function FlipPhone({
                   {/* Only build the toy once it is wanted. */}
                   {built && (
                     <Suspense fallback={<div className="h-full w-full bg-black/5" />}>
-                      <Demo id={demo} active={playing} />
+                      <Demo id={demo} />
                     </Suspense>
                   )}
                 </Phone>
